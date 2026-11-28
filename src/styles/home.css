@@ -361,3 +361,33 @@
 /* hero heading layout */
 .nxh-hero-in h1 { display: flex; flex-direction: column; align-items: center; }
 .nxh-word-wrap { display: block; }
+
+/* ==========================================================
+   OUR WORK PAGE (/work)
+   ========================================================== */
+.nxh-wp-intro { padding-top: 11rem; padding-bottom: 3rem; }
+.nxh-wp-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); }
+.nxh-wp-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px rgba(184,255,61,.7); }
+.nxh .nxh-wp-title { margin-top: 18px; max-width: 980px; font-family: var(--serif); font-size: clamp(56px, 8vw, 128px); line-height: .9; }
+.nxh-wp-lede { margin-top: 26px; max-width: 560px; font-size: 19px; }
+.nxh-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.nxh-filters button { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; border-radius: 9999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
+.nxh-filters button span { font-size: 12px; padding: 2px 8px; border-radius: 9999px; background: #1a1f27; color: var(--muted); }
+.nxh-filters button:hover { color: var(--text); border-color: var(--border-strong); }
+.nxh-filters button.on { background: var(--grad); color: #07090d; border-color: transparent; }
+.nxh-filters button.on span { background: rgba(7,9,13,.15); color: #07090d; }
+.nxh-wp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-bottom: clamp(60px, 7vw, 100px); }
+.nxh-wp-grid .nxh-sc { width: auto; }
+.nxh-wp-grid .nxh-sc-meta { padding: 18px 20px; }
+.nxh-wp-grid .nxh-sc-meta b { font-size: 30px; }
+.nxh-wp-grid .nxh-sc-meta span { font-size: 13px; }
+.nxh-wp-sw { padding-bottom: clamp(80px, 9vw, 120px); }
+@media (max-width: 760px) {
+  .nxh-wp-intro { padding-top: 8.5rem; }
+  .nxh-wp-grid { grid-template-columns: 1fr; gap: 16px; }
+  .nxh-wp-grid .nxh-sc-meta { flex-direction: row; align-items: baseline; }
+  .nxh-wp-grid .nxh-sc-meta b { font-size: 24px; }
+  .nxh-filters { flex-wrap: nowrap; overflow-x: auto; margin: 32px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
+  .nxh-filters::-webkit-scrollbar { display: none; }
+  .nxh-filters button { flex: none; }
+}
