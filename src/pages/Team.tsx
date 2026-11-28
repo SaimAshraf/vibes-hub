@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Linkedin } from "lucide-react";
 import { Eyebrow } from "@/components/nexivo/Visuals";
 import { Reveal } from "@/components/nexivo/Motion";
-import { LetsTalkButton } from "@/components/nexivo/LetsTalk";
+import { NxCta, Deck } from "@/components/nexivo/NxBits";
+import "@/styles/home.css";
+import "@/styles/nx-pages.css";
 import { founders, disciplines } from "@/data/team";
 
 /** Reveal once: tall mobile chapters must not need to fit inside the viewport. */
@@ -67,11 +69,11 @@ const Team = () => {
         </div>
       </section>
 
-      <section className="tm-chapters container">
+      <Deck as="section" className="tm-chapters container" label="Founders">
         {founders.map((f, i) => <Chapter key={f.name} f={f} i={i} />)}
-      </section>
+      </Deck>
 
-      <section className="section section-contrast">
+      <section className="section section-contrast tm-core-sec">
         <div className="container">
           <Reveal><Eyebrow>The core four</Eyebrow><h2 className="section-title mb-12">One table. <em>Four seats.</em></h2></Reveal>
           <div className="tm-core">
@@ -103,12 +105,7 @@ const Team = () => {
         </div>
       </section>
 
-      <section className="contact-band">
-        <div className="container grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div><Eyebrow>Work with us</Eyebrow><h2 className="section-title max-w-3xl">Want to build with this team?</h2></div>
-          <LetsTalkButton variant="secondary">Let’s talk</LetsTalkButton>
-        </div>
-      </section>
+      <div className="nxh"><NxCta line="Want to build with this team?" /></div>
     </>
   );
 };

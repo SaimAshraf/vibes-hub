@@ -9,7 +9,6 @@ import { SiteShell } from "./components/nexivo/SiteShell.tsx";
 import ServicesPage from "./pages/ServicesPage.tsx";
 import Products from "./pages/Products.tsx";
 import NexPos from "./pages/NexPos.tsx";
-import ProductDetail from "./pages/ProductDetail.tsx";
 import WorkPage from "./pages/WorkPage.tsx";
 import About from "./pages/About.tsx";
 import Contact from "./pages/Contact.tsx";
@@ -29,7 +28,7 @@ const App = () => (
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/nexpos" element={<NexPos />} />
-            <Route path="/products/:slug" element={<ProductDetail />} />
+            <Route path="/products/:slug" element={<Products />} />
             <Route path="/work" element={<WorkPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/team" element={<Team />} />

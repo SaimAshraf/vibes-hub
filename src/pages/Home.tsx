@@ -1,15 +1,14 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
-import { PHONE_TEL, nexivoSocials } from "@/data/site";
+import { SITES, SiteCard, SoftwareShowcase, type Site } from "@/components/nexivo/WorkShowcase";
+import { NxCta, WHATSAPP, IconArrow, IconArrowUpRight, IconMail, IconWhatsApp, IconRecover } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 
 import mark from "@/assets/home/nexivo-mark.png";
 import orb from "@/assets/home/orb.webp";
 import flow from "@/assets/home/flow.webp";
 import chip from "@/assets/home/chip.webp";
-import restaurant from "@/assets/home/restaurant.webp";
-import workWorqwize from "@/assets/home/work-worqwize.webp";
 import npWordmark from "@/assets/home/nexpos-wordmark.png";
 import npDashboard from "@/assets/home/nexpos-dashboard.webp";
 import burger from "@/assets/home/burger.webp";
@@ -22,24 +21,6 @@ import wFood from "@/assets/home/w-food.webp";
 import wRetail from "@/assets/home/w-retail.webp";
 import wTeam from "@/assets/home/w-team.webp";
 
-const WHATSAPP = `https://wa.me/${PHONE_TEL.replace(/\D/g, "")}`;
-
-/* ---------- small inline icons (no extra bundle weight) ---------- */
-const IconArrow = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-);
-const IconArrowUpRight = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-);
-const IconMail = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
-);
-const IconWhatsApp = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
-);
-const IconRecover = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>
-);
 
 /* ==========================================================
    HERO — slow wall of websites
@@ -122,7 +103,7 @@ const Build = () => {
 
       <div className="nxh-build" ref={trackRef}>
         {/* AI agents */}
-        <Link to="/services" className="nxh-card nxh-card--ai" data-index={0} data-active={isActive(0)}>
+        <Link to="/services#ai" className="nxh-card nxh-card--ai" data-index={0} data-active={isActive(0)}>
           <img className="nxh-card-bg" src={orb} alt="" loading="lazy" decoding="async" />
           <div className="nxh-card-shade" />
           <span className="nxh-card-num">01</span>
@@ -140,7 +121,7 @@ const Build = () => {
         </Link>
 
         {/* Business software */}
-        <Link to="/services" className="nxh-card nxh-card--biz" data-index={1} data-active={isActive(1)}>
+        <Link to="/services#software" className="nxh-card nxh-card--biz" data-index={1} data-active={isActive(1)}>
           <img className="nxh-card-bg" src={chip} alt="" loading="lazy" decoding="async" />
           <div className="nxh-card-shade" />
           <span className="nxh-card-num">02</span>
@@ -177,7 +158,7 @@ const Build = () => {
         </Link>
 
         {/* Websites */}
-        <Link to="/services" className="nxh-card nxh-card--web" data-index={2} data-active={isActive(2)}>
+        <Link to="/services#websites" className="nxh-card nxh-card--web" data-index={2} data-active={isActive(2)}>
           <img className="nxh-card-bg" src={flow} alt="" loading="lazy" decoding="async" />
           <div className="nxh-card-shade" />
           <div className="nxh-web-copy">
@@ -274,46 +255,36 @@ const NexPos = () => (
 );
 
 /* ==========================================================
-   OUR WORK — 2 featured; full list lives on /work
+   OUR WORK — websites marquee + software we've built
    ========================================================== */
-const OurWork = () => (
-  <section className="nxh-wrap nxh-work-sec" id="work">
-    <div className="nxh-head">
-      <h2 className="nxh-h2">Our <em className="nxh-teal">work.</em></h2>
-      <Link to="/work" className="nxh-btn nxh-btn--ghost">See all our work <IconArrow /></Link>
-    </div>
-    <div className="nxh-works">
-      <a className="nxh-work" href="https://site.worqwize.com" target="_blank" rel="noreferrer">
-        <div className="nxh-work-img">
-          <img src={workWorqwize} alt="WorqWize homepage" loading="lazy" decoding="async" style={{ objectPosition: "top left" }} />
-          <span className="nxh-work-tag">Website</span>
-        </div>
-        <div className="nxh-work-info">
-          <div><h3>WorqWize</h3><p>Field-service platform · homepage redesign</p></div>
-          <span className="nxh-arrow" aria-hidden="true"><IconArrowUpRight /></span>
-        </div>
-      </a>
+const SITES_A = SITES.filter((_, i) => i % 2 === 0);
+const SITES_B = SITES.filter((_, i) => i % 2 === 1);
 
-      {/* Placeholder project — replace with a real client site before launch */}
-      <Link className="nxh-work nxh-work--kora" to="/work">
-        <div className="nxh-work-img">
-          <div className="nxh-kora" aria-hidden="true">
-            <img src={restaurant} alt="" loading="lazy" decoding="async" />
-            <div className="nxh-kora-shade" />
-            <div className="nxh-kora-nav"><b>Kora Kitchen</b><span><span>Menu</span><span>Story</span><span>Visit</span><em>Order online</em></span></div>
-            <div className="nxh-kora-copy">
-              <small>Lahore · since 2019</small>
-              <strong>Fire, smoke &amp; <em>slow food.</em></strong>
-              <i>Reserve a table</i>
-            </div>
-          </div>
-          <span className="nxh-work-tag">Website</span>
+const SiteRow = memo(({ items, reverse }: { items: Site[]; reverse?: boolean }) => (
+  <div className={`nxh-marq${reverse ? " nxh-marq--rev" : ""}`}>
+    <div className="nxh-marq-track">
+      {[...items, ...items].map((s, i) => <SiteCard key={i} s={s} />)}
+    </div>
+  </div>
+));
+SiteRow.displayName = "SiteRow";
+
+const OurWork = () => (
+  <section className="nxh-work-sec" id="work">
+    <div className="nxh-wrap">
+      <div className="nxh-head">
+        <div>
+          <h2 className="nxh-h2">Our <em className="nxh-teal">work.</em></h2>
+          <p className="nxh-sub">Company sites, portfolios and Shopify stores, designed and built by Nexivo.</p>
         </div>
-        <div className="nxh-work-info">
-          <div><h3>Kora Kitchen</h3><p>Restaurant website · online reservations</p></div>
-          <span className="nxh-arrow" aria-hidden="true"><IconArrowUpRight /></span>
-        </div>
-      </Link>
+        <Link to="/work" className="nxh-btn nxh-btn--ghost">See all our work <IconArrow /></Link>
+      </div>
+    </div>
+    <SiteRow items={SITES_A} />
+    <SiteRow items={SITES_B} reverse />
+
+    <div className="nxh-wrap nxh-sw">
+      <SoftwareShowcase />
     </div>
   </section>
 );
@@ -321,26 +292,6 @@ const OurWork = () => (
 /* ==========================================================
    LET'S TALK
    ========================================================== */
-const Cta = () => {
-  const { open } = useLetsTalk();
-  return (
-    <section className="nxh-wrap nxh-cta-sec" id="contact">
-      <div className="nxh-cta">
-        <img src={flow} alt="" loading="lazy" decoding="async" />
-        <div className="nxh-cta-in">
-          <h2>Let’s <em className="nxh-grad-text">talk.</em></h2>
-          <p>Tell us what eats your team’s day.</p>
-          <div className="nxh-cta-btns">
-            <button type="button" className="nxh-btn nxh-btn--grad nxh-btn--lg" onClick={open}><IconMail />Let’s talk</button>
-            <a className="nxh-btn nxh-btn--glass nxh-btn--lg" href={WHATSAPP} target="_blank" rel="noreferrer"><IconWhatsApp />WhatsApp us</a>
-            <a className="nxh-btn nxh-btn--ghost nxh-btn--lg" href={nexivoSocials.instagram} target="_blank" rel="noreferrer" style={{ borderColor: "rgba(242,245,247,.35)", background: "rgba(14,16,22,.55)" }}>DM us on Instagram</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const Home = () => {
   useEffect(() => {
     document.title = "Nexivo — AI, Automation & Business Software";
@@ -351,7 +302,7 @@ const Home = () => {
       <Build />
       <NexPos />
       <OurWork />
-      <Cta />
+      <NxCta />
     </div>
   );
 };

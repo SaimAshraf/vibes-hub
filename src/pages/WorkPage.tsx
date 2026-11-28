@@ -1,14 +1,53 @@
-import { ContactBand, Eyebrow, PageIntro, ProductLink } from "@/components/nexivo/Visuals";
-import hospitality from "@/assets/nexivo-hospitality.jpg";
-import factory from "@/assets/nexivo-factory.jpg";
-import commerce from "@/assets/nexivo-commerce.jpg";
-import aiOps from "@/assets/nexivo-ai-ops.jpg";
+import { useEffect, useState } from "react";
+import { NxCta } from "@/components/nexivo/NxBits";
+import { SITES, SiteCard, SoftwareShowcase, type SiteCategory } from "@/components/nexivo/WorkShowcase";
+import "@/styles/home.css";
 
-const cases=[
- {tag:"Hospitality systems",title:"A restaurant operation, seen as one connected service.",image:hospitality,to:"/products/nexpos",detail:"Product demonstration · NexPos"},
- {tag:"Production control",title:"Traceability from ingredient to finished batch.",image:factory,to:"/products/fms",detail:"Product demonstration · FMS / PIMS"},
- {tag:"Commerce operations",title:"Orders and fulfilment without the spreadsheet relay.",image:commerce,to:"/products/bizzops",detail:"Product demonstration · BizzOps"},
- {tag:"AI transformation",title:"Customer conversations that continue into action.",image:aiOps,to:"/services",detail:"Solution capability · AI + automation"},
+type Filter = "all" | SiteCategory | "software";
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: "all", label: "All work" },
+  { id: "company", label: "Company websites" },
+  { id: "shopify", label: "Shopify stores" },
+  { id: "portfolio", label: "Portfolios" },
+  { id: "software", label: "Software" },
 ];
-const WorkPage=()=>{document.title="Work & Product Demonstrations — Nexivo";return <><PageIntro label="Selected work" title={<>Systems you can <em>see working.</em></>} copy="Visual product demonstrations across hospitality, production, commerce and customer operations."/><section className="section container work-grid">{cases.map((c,i)=><article className={i%3===0?'wide':''} key={c.title}><img src={c.image} alt={c.title} loading={i?'lazy':'eager'} width={1600} height={1100}/><div><Eyebrow>{c.tag}</Eyebrow><h2>{c.title}</h2><small>{c.detail}</small><ProductLink to={c.to}>View system</ProductLink></div></article>)}</section><ContactBand/></>};
+
+const WorkPage = () => {
+  const [filter, setFilter] = useState<Filter>("all");
+  useEffect(() => { document.title = "Our Work — Websites & Software by Nexivo"; }, []);
+  const sites = filter === "all" ? SITES : SITES.filter((s) => s.category === filter);
+  const count = (f: Filter) => f === "all" ? SITES.length + 2 : f === "software" ? 2 : SITES.filter((s) => s.category === f).length;
+
+  return (
+    <div className="nxh nxh-wp">
+      <header className="nxh-wrap nxh-wp-intro">
+        <span className="nxh-kicker nxh-wp-kicker">Our work</span>
+        <h1 className="nxh-wp-title">Websites and software, <em className="nxh-teal">built to be used.</em></h1>
+        <p className="nxh-sub nxh-wp-lede">Company sites, portfolios, Shopify stores and the business software behind them — designed and built by Nexivo.</p>
+        <div className="nxh-filters" role="tablist" aria-label="Filter our work">
+          {FILTERS.map((f) => (
+            <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} className={filter === f.id ? "on" : ""} onClick={() => setFilter(f.id)}>
+              {f.label}<span>{count(f.id)}</span>
+            </button>
+          ))}
+        </div>
+      </header>
+
+      {filter !== "software" && (
+        <section className="nxh-wrap nxh-wp-grid" aria-label="Websites">
+          {sites.map((s, i) => <SiteCard key={s.name} s={s} eager={i < 2} />)}
+        </section>
+      )}
+
+      {(filter === "all" || filter === "software") && (
+        <section className="nxh-wrap nxh-wp-sw">
+          <SoftwareShowcase />
+        </section>
+      )}
+
+      <NxCta line="Want a website or system like these? Let’s talk." />
+    </div>
+  );
+};
+
 export default WorkPage;
