@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ContactBand } from "@/components/nexivo/Visuals";
+import { NxCta } from "@/components/nexivo/NxBits";
 import { SITES, SiteCard, SoftwareShowcase, type SiteCategory } from "@/components/nexivo/WorkShowcase";
 import "@/styles/home.css";
 
@@ -45,7 +45,7 @@ const WorkPage = () => {
         </section>
       )}
 
-      <ContactBand />
+      <NxCta line="Want a website or system like these? Let’s talk." />
     </div>
   );
 };

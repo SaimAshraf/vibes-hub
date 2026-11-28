@@ -420,3 +420,11 @@
   .product-acc-btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.product-acc-panel,.product-acc-chev{transition:none}}
+/* team: phone compaction */
+@media (max-width: 760px) {
+  .tm-core-sec { display: none; }
+  .tm-map { margin-top: 2rem; gap: .6rem; }
+  .tm-node { padding: 1rem; }
+  .tm-node h3 { font-size: 1.45rem; margin: .2rem 0; }
+  .tm-node p { font-size: .82rem; line-height: 1.5; }
+}

@@ -103,7 +103,7 @@ const Build = () => {
 
       <div className="nxh-build" ref={trackRef}>
         {/* AI agents */}
-        <Link to="/services" className="nxh-card nxh-card--ai" data-index={0} data-active={isActive(0)}>
+        <Link to="/services#ai" className="nxh-card nxh-card--ai" data-index={0} data-active={isActive(0)}>
           <img className="nxh-card-bg" src={orb} alt="" loading="lazy" decoding="async" />
           <div className="nxh-card-shade" />
           <span className="nxh-card-num">01</span>
@@ -121,7 +121,7 @@ const Build = () => {
         </Link>
 
         {/* Business software */}
-        <Link to="/services" className="nxh-card nxh-card--biz" data-index={1} data-active={isActive(1)}>
+        <Link to="/services#software" className="nxh-card nxh-card--biz" data-index={1} data-active={isActive(1)}>
           <img className="nxh-card-bg" src={chip} alt="" loading="lazy" decoding="async" />
           <div className="nxh-card-shade" />
           <span className="nxh-card-num">02</span>
@@ -158,7 +158,7 @@ const Build = () => {
         </Link>
 
         {/* Websites */}
-        <Link to="/services" className="nxh-card nxh-card--web" data-index={2} data-active={isActive(2)}>
+        <Link to="/services#websites" className="nxh-card nxh-card--web" data-index={2} data-active={isActive(2)}>
           <img className="nxh-card-bg" src={flow} alt="" loading="lazy" decoding="async" />
           <div className="nxh-card-shade" />
           <div className="nxh-web-copy">

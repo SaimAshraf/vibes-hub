@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Deck } from "@/components/nexivo/NxBits";
 import sNexpos from "@/assets/home/work/site-nexpos-site.webp";
 import sSmash from "@/assets/home/work/site-smash.webp";
 import sIris from "@/assets/home/work/site-iris.webp";
@@ -62,7 +63,7 @@ export const SoftwareShowcase = ({ heading = true }: { heading?: boolean }) => (
         <p className="nxh-sub">Dashboards, POS and booking systems running real businesses every day.</p>
       </div>
     )}
-    <div className="nxh-sw-grid">
+    <Deck className="nxh-sw-grid" label="Software we have built">
       <Link to="/products/nexpos" className="nxh-sw-card nxh-sw-card--np">
         <div className="nxh-sw-art"><img src={swNexpos} alt="NexPOS live floor, kitchen and orders dashboard" loading="lazy" decoding="async" /></div>
         <div className="nxh-sw-info">
@@ -80,6 +81,6 @@ export const SoftwareShowcase = ({ heading = true }: { heading?: boolean }) => (
           <div className="nxh-sw-tags"><i>Dashboard</i><i>Mobile</i><i>WhatsApp</i></div>
         </div>
       </div>
-    </div>
+    </Deck>
   </div>
 );

@@ -1,93 +1,72 @@
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowRight } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "@/assets/home/nexivo-mark.png";
-import { LetsTalkButton } from "./LetsTalk";
+import { useLetsTalk } from "./LetsTalk";
+import { WHATSAPP, IconMail, IconWhatsApp } from "./NxBits";
+import "@/styles/home.css";
 
 const links = [
   { href: "/services", label: "Services" },
-  { href: "/products", label: "Products" },
-  { href: "/products/nexpos", label: "NexPos" },
+  { href: "/products", label: "Products", end: true },
+  { href: "/products/nexpos", label: "NexPOS" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/team", label: "Team" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const { open: openTalk } = useLetsTalk();
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? "py-3" : "py-5"
-      }`}
-    >
-      <div
-        className={`container flex items-center justify-between px-4 sm:px-5 py-2.5 transition-all duration-500 ${
-          scrolled ? "glass rounded-md" : ""
-        }`}
-      >
-        <Link to="/" className="flex items-center gap-2 group">
-          <img src={logo} alt="Nexivo logo" className="h-8 w-8 object-contain" />
-          <span className="font-grotesk font-bold text-base sm:text-lg tracking-[0.2em]">
-            NEXIVO
-          </span>
-        </Link>
+  // lock the page behind the open phone menu
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    return () => { document.documentElement.style.overflow = ""; };
+  }, [open]);
 
-        <nav className="hidden md:flex items-center gap-7">
+  return (
+    <header className={`nxh-vars nxn${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <div className="nxn-bar">
+        <Link to="/" className="nxn-logo" aria-label="Nexivo home">
+          <img src={logo} alt="" width={32} height={32} />
+          <span>NEXIVO</span>
+        </Link>
+        <nav className="nxn-links" aria-label="Main">
           {links.map((l) => (
-            <NavLink
-              key={l.href}
-              to={l.href}
-              className={({isActive}) => `text-[11px] uppercase font-semibold text-muted-foreground hover:text-primary transition relative group ${isActive ? "text-primary" : ""}`}
-            >
-              {l.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-300" />
+            <NavLink key={l.href} to={l.href} end={l.end} className={({ isActive }) => (isActive ? "on" : "")}>{l.label}</NavLink>
+          ))}
+        </nav>
+        <button type="button" className="nxh-btn nxh-btn--grad nxn-cta" onClick={openTalk}><IconMail />Let’s talk</button>
+        <button type="button" className="nxn-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <i /><i />
+        </button>
+      </div>
+
+      <div className="nxn-sheet" aria-hidden={!open}>
+        <nav aria-label="Mobile">
+          {[{ href: "/", label: "Home", end: true }, ...links].map((l, i) => (
+            <NavLink key={l.href} to={l.href} end={l.end} tabIndex={open ? 0 : -1} style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }} className={({ isActive }) => (isActive ? "on" : "")}>
+              <small>0{i + 1}</small>{l.label}
             </NavLink>
           ))}
         </nav>
-
-        <div className="hidden md:flex items-center gap-3">
-          <LetsTalkButton variant="hero" size="sm" className="rounded-md">Let’s talk</LetsTalkButton>
+        <div className="nxn-sheet-cta">
+          <button type="button" className="nxh-btn nxh-btn--grad nxh-btn--lg" tabIndex={open ? 0 : -1} onClick={() => { setOpen(false); openTalk(); }}><IconMail />Let’s talk</button>
+          <a className="nxh-btn nxh-btn--glass nxh-btn--lg" tabIndex={open ? 0 : -1} href={WHATSAPP} target="_blank" rel="noreferrer"><IconWhatsApp />WhatsApp</a>
         </div>
-
-        <Button variant="ghost" size="icon"
-          className="md:hidden text-foreground"
-          onClick={() => setOpen(!open)}
-          aria-label="Menu"
-        >
-          {open ? <X /> : <Menu />}
-        </Button>
       </div>
-
-      {open && (
-        <div className="md:hidden container mt-2">
-          <div className="glass rounded-md p-5 flex flex-col gap-1">
-            {links.map((l) => (
-              <NavLink
-                key={l.href}
-                to={l.href}
-                onClick={() => setOpen(false)}
-                className="text-lg border-b border-border py-3 text-muted-foreground hover:text-foreground"
-              >
-                {l.label}
-              </NavLink>
-            ))}
-            <LetsTalkButton variant="hero" size="sm" className="mt-3">Start a project</LetsTalkButton>
-          </div>
-        </div>
-      )}
     </header>
   );
 };

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Bot, ChartNoAxesCombined, FileText, Globe, Megaphone, PhoneCall, UserCheck, Users, CalendarCheck } from "lucide-react";
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
 import { SITES } from "@/components/nexivo/WorkShowcase";
-import { NxCta, WHATSAPP, IconArrow, IconArrowUpRight, IconCheck, IconMail, IconWhatsApp, useInView, usePointerDepth } from "@/components/nexivo/NxBits";
+import { NxCta, WHATSAPP, IconArrow, IconArrowUpRight, IconCheck, IconMail, IconWhatsApp, useInView, usePointerDepth, Deck } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 import "@/styles/nx-pages.css";
 
@@ -145,7 +145,7 @@ const WebArt = () => (
 const Services = () => {
   const { open } = useLetsTalk();
   return (
-    <section className="nxh-wrap nxs-svcs">
+    <Deck as="section" className="nxh-wrap nxs-svcs" label="What we build">
       <Service
         id="ai" n="01" accent="#17deca"
         title={<>AI agents that <em className="nxh-teal">talk,</em> book and follow up.</>}
@@ -173,7 +173,7 @@ const Services = () => {
         actions={<><button type="button" className="nxh-btn nxh-btn--grad" onClick={open}>Start my website <IconArrow /></button><Link className="nxh-btn nxh-btn--ghost" to="/work">See our work <IconArrowUpRight /></Link></>}
         art={<WebArt />}
       />
-    </section>
+    </Deck>
   );
 };
 
@@ -227,14 +227,14 @@ const Industries = () => (
       <h2 className="nxs-h2">Built for <em className="nxh-teal">real</em> businesses.</h2>
       <p className="nxs-sub">From the counter to the factory floor.</p>
     </div>
-    <div className="nxs-ind">
+    <Deck className="nxs-ind" label="Industries">
       {INDUSTRIES.map((x) => (
         <figure key={x.t} className="nxs-ind-card">
           <img src={x.img} alt={x.t} loading="lazy" decoding="async" />
           <figcaption><b>{x.t}</b><span>{x.s}</span></figcaption>
         </figure>
       ))}
-    </div>
+    </Deck>
   </section>
 );
 

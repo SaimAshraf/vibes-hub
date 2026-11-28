@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties } from "react";
 import { Facebook, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, nexivoSocials, nexposSocials } from "@/data/site";
-import { WHATSAPP, IconArrowUpRight, IconMail, IconWhatsApp, usePointerDepth } from "@/components/nexivo/NxBits";
+import { WHATSAPP, IconArrowUpRight, IconMail, IconWhatsApp, usePointerDepth, Deck } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 import "@/styles/nx-pages.css";
 
@@ -60,7 +60,7 @@ const Start = () => {
   return (
     <section className="nxh-wrap nxc-start-sec">
       <h2 className="nxs-h2">Where do you want to <em className="nxh-teal">start?</em></h2>
-      <div className="nxc-start">
+      <Deck className="nxc-start" label="Ways to start">
         {cards.map((c) => (
           <button key={c.n} type="button" className="nxc-card" onClick={open}>
             <img className="nxc-card-bg" src={c.img} alt="" loading="lazy" decoding="async" />
@@ -73,7 +73,7 @@ const Start = () => {
             <span className="nxc-card-arrow"><IconArrowUpRight /></span>
           </button>
         ))}
-      </div>
+      </Deck>
     </section>
   );
 };

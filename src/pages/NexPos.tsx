@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties } from "react";
 import { ChefHat, CloudOff, MapPinCheck, MessageCircleMore, MonitorSmartphone, ReceiptText, QrCode, Bell, Wifi } from "lucide-react";
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
 import { liveSites, nexposSocials } from "@/data/site";
-import { NxCta, IconArrowUpRight, IconCheck, IconMail, useInView, usePointerDepth } from "@/components/nexivo/NxBits";
+import { NxCta, IconArrowUpRight, IconCheck, IconMail, useInView, usePointerDepth, Deck } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 import "@/styles/nx-pages.css";
 
@@ -109,14 +109,14 @@ const Stations = () => (
       <h2 className="nxp-h2">Every station. <span>One system.</span></h2>
       <p className="nxs-sub">Counter, kitchen, floor and office, finally in sync.</p>
     </div>
-    <div className="nxp-st">
+    <Deck className="nxp-st" label="Stations">
       {STATIONS.map((x, i) => (
         <figure key={x.t} className="nxp-st-card">
           <div className="nxp-st-img"><img src={x.img} alt={x.t} loading="lazy" decoding="async" /></div>
           <figcaption><small>0{i + 1}</small><b>{x.t}</b><span>{x.s}</span></figcaption>
         </figure>
       ))}
-    </div>
+    </Deck>
   </section>
 );
 
@@ -194,7 +194,7 @@ const Pricing = () => (
       <h2 className="nxp-h2">Start where you are. <span>Grow without switching.</span></h2>
       <p className="nxs-sub">Monthly, in Pakistani Rupees. Annual billing saves more.</p>
     </div>
-    <div className="nxp-price">
+    <Deck className="nxp-price" label="Plans">
       {PLANS.map((p, i) => (
         <article key={p.n} className={i === 1 ? "hot" : ""}>
           {i === 1 && <em className="nxp-badge">Most popular</em>}
@@ -205,7 +205,7 @@ const Pricing = () => (
           <a className={`nxh-btn ${i === 1 ? "nxh-btn--red" : "nxh-btn--ghost"}`} href={SITE} target="_blank" rel="noopener noreferrer">Get {p.n} <IconArrowUpRight /></a>
         </article>
       ))}
-    </div>
+    </Deck>
     <ol className="nxp-live">
       {["Discovery call", "Menu & setup", "Data moved in", "Team trained", "First live shift"].map((x, i) => (
         <li key={x}><span>{i + 1}</span>{x}</li>

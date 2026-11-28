@@ -4,7 +4,7 @@ import { ChevronDown, Cloud, GraduationCap, Headphones, Users } from "lucide-rea
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
 import { products, type Product } from "@/data/products";
 import { MiniApp, MINI } from "@/components/nexivo/MiniApp";
-import { NxCta, IconArrow, IconArrowUpRight, IconCheck, useInView, usePointerDepth } from "@/components/nexivo/NxBits";
+import { NxCta, IconArrow, IconArrowUpRight, IconCheck, useInView, usePointerDepth, Deck } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 import "@/styles/nx-pages.css";
 
@@ -165,18 +165,18 @@ const Products = () => {
     if (!slug) return;
     if (products.some((p) => p.slug === slug)) setOpenSlug(slug);
     const el = document.getElementById(slug);
-    if (el) window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    if (el) window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start", inline: "center" }), 150);
   }, [slug]);
 
   return (
     <div className="nxh nxpr">
       <Hero />
       <Flagship />
-      <section className="nxh-wrap nxpr-list" aria-label="More Nexivo products">
+      <Deck as="section" className="nxh-wrap nxpr-list" label="More Nexivo products">
         {products.map((p, i) => (
           <ProductCard key={p.slug} p={p} index={i} open={openSlug === p.slug} onToggle={() => setOpenSlug(openSlug === p.slug ? null : p.slug)} />
         ))}
-      </section>
+      </Deck>
       <Included />
       <NxCta line="Not sure which one fits? We’ll help you pick." />
     </div>

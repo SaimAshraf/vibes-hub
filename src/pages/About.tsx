@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { founders } from "@/data/team";
-import { NxCta, IconArrow, useInView, usePointerDepth } from "@/components/nexivo/NxBits";
+import { NxCta, IconArrow, useInView, usePointerDepth, Deck } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 import "@/styles/nx-pages.css";
 
@@ -77,7 +77,7 @@ const Principles = () => (
       <h2 className="nxs-h2">What we <em className="nxh-teal">believe.</em></h2>
       <p className="nxs-sub">Four rules behind every system we ship.</p>
     </div>
-    <div className="nxa-pr">
+    <Deck className="nxa-pr" label="Principles">
       {PRINCIPLES.map((p, i) => (
         <article key={p.t} className="nxa-pr-card">
           <img src={p.img} alt="" loading="lazy" decoding="async" />
@@ -85,7 +85,7 @@ const Principles = () => (
           <div><b>{p.t}</b><p>{p.c}</p></div>
         </article>
       ))}
-    </div>
+    </Deck>
   </section>
 );
 
@@ -121,14 +121,14 @@ const People = () => (
       <h2 className="nxs-h2">The people <em className="nxh-teal">behind it.</em></h2>
       <Link to="/team" className="nxh-btn nxh-btn--ghost">Meet the founders <IconArrow /></Link>
     </div>
-    <div className="nxa-team">
+    <Deck className="nxa-team" label="Founders">
       {founders.map((f) => (
         <Link key={f.name} to="/team" className="nxa-face">
           <img src={f.img} alt={f.name} loading="lazy" decoding="async" />
           <div><b>{f.short}</b><span>{f.role}</span></div>
         </Link>
       ))}
-    </div>
+    </Deck>
   </section>
 );
 
