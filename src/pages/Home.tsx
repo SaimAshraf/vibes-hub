@@ -8,8 +8,21 @@ import mark from "@/assets/home/nexivo-mark.png";
 import orb from "@/assets/home/orb.webp";
 import flow from "@/assets/home/flow.webp";
 import chip from "@/assets/home/chip.webp";
-import restaurant from "@/assets/home/restaurant.webp";
-import workWorqwize from "@/assets/home/work-worqwize.webp";
+import sNexpos from "@/assets/home/work/site-nexpos-site.webp";
+import sSmash from "@/assets/home/work/site-smash.webp";
+import sIris from "@/assets/home/work/site-iris.webp";
+import sLedgerly from "@/assets/home/work/site-ledgerly.webp";
+import sKova from "@/assets/home/work/site-kova.webp";
+import sNorthline from "@/assets/home/work/site-northline.webp";
+import sWorqwize from "@/assets/home/work/site-worqwize.webp";
+import sSaffron from "@/assets/home/work/site-saffron.webp";
+import sRoast from "@/assets/home/work/site-roast.webp";
+import sHalden from "@/assets/home/work/site-halden.webp";
+import sMeridian from "@/assets/home/work/site-meridian.webp";
+import sFernhill from "@/assets/home/work/site-fernhill.webp";
+import swNexpos from "@/assets/home/work/sw-nexpos-floor.webp";
+import swClinicDash from "@/assets/home/work/sw-clinic-dash.webp";
+import swClinicMobile from "@/assets/home/work/sw-clinic-mobile.webp";
 import npWordmark from "@/assets/home/nexpos-wordmark.png";
 import npDashboard from "@/assets/home/nexpos-dashboard.webp";
 import burger from "@/assets/home/burger.webp";
@@ -274,46 +287,92 @@ const NexPos = () => (
 );
 
 /* ==========================================================
-   OUR WORK — 2 featured; full list lives on /work
+   OUR WORK — websites marquee + software we've built
    ========================================================== */
-const OurWork = () => (
-  <section className="nxh-wrap nxh-work-sec" id="work">
-    <div className="nxh-head">
-      <h2 className="nxh-h2">Our <em className="nxh-teal">work.</em></h2>
-      <Link to="/work" className="nxh-btn nxh-btn--ghost">See all our work <IconArrow /></Link>
-    </div>
-    <div className="nxh-works">
-      <a className="nxh-work" href="https://site.worqwize.com" target="_blank" rel="noreferrer">
-        <div className="nxh-work-img">
-          <img src={workWorqwize} alt="WorqWize homepage" loading="lazy" decoding="async" style={{ objectPosition: "top left" }} />
-          <span className="nxh-work-tag">Website</span>
-        </div>
-        <div className="nxh-work-info">
-          <div><h3>WorqWize</h3><p>Field-service platform · homepage redesign</p></div>
-          <span className="nxh-arrow" aria-hidden="true"><IconArrowUpRight /></span>
-        </div>
-      </a>
+type Site = { img: string; name: string; kind: string; url: string; concept?: boolean; href?: string };
+const SITES_A: Site[] = [
+  { img: sNexpos, name: "NexPOS", kind: "Company website", url: "nexposltd.com", href: "https://nexposltd.com" },
+  { img: sSmash, name: "Smash Club", kind: "Shopify store", url: "smashclub.pk", concept: true },
+  { img: sIris, name: "Iris Vale", kind: "Portfolio", url: "irisvale.studio", concept: true },
+  { img: sLedgerly, name: "Ledgerly", kind: "SaaS website", url: "ledgerly.io", concept: true },
+  { img: sKova, name: "Kova Skin", kind: "Shopify store", url: "kovaskin.com", concept: true },
+  { img: sNorthline, name: "Northline", kind: "Logistics company", url: "northline.pk", concept: true },
+];
+const SITES_B: Site[] = [
+  { img: sWorqwize, name: "WorqWize", kind: "SaaS website", url: "worqwize.com", concept: true },
+  { img: sSaffron, name: "Saffron & Smoke", kind: "Restaurant", url: "saffronandsmoke.pk", concept: true },
+  { img: sRoast, name: "Roast Theory", kind: "Shopify store", url: "roasttheory.coffee", concept: true },
+  { img: sHalden, name: "Studio Halden", kind: "Portfolio", url: "studiohalden.com", concept: true },
+  { img: sMeridian, name: "Meridian Hotel", kind: "Hospitality", url: "meridianhotel.pk", concept: true },
+  { img: sFernhill, name: "Fernhill Advisory", kind: "Portfolio", url: "fernhill.co", concept: true },
+];
 
-      {/* Placeholder project — replace with a real client site before launch */}
-      <Link className="nxh-work nxh-work--kora" to="/work">
-        <div className="nxh-work-img">
-          <div className="nxh-kora" aria-hidden="true">
-            <img src={restaurant} alt="" loading="lazy" decoding="async" />
-            <div className="nxh-kora-shade" />
-            <div className="nxh-kora-nav"><b>Kora Kitchen</b><span><span>Menu</span><span>Story</span><span>Visit</span><em>Order online</em></span></div>
-            <div className="nxh-kora-copy">
-              <small>Lahore · since 2019</small>
-              <strong>Fire, smoke &amp; <em>slow food.</em></strong>
-              <i>Reserve a table</i>
-            </div>
+const SiteCard = ({ s }: { s: Site }) => {
+  const inner = (
+    <>
+      <div className="nxh-sc-bar"><i /><i /><i /><span>{s.url}</span></div>
+      <div className="nxh-sc-shot"><img src={s.img} alt={`${s.name} website`} loading="lazy" decoding="async" width={1120} height={700} /></div>
+      <div className="nxh-sc-meta">
+        <b>{s.name}</b>
+        <span>{s.kind}{s.concept ? " · Concept" : ""}</span>
+      </div>
+    </>
+  );
+  return s.href
+    ? <a className="nxh-sc" href={s.href} target="_blank" rel="noreferrer">{inner}</a>
+    : <div className="nxh-sc">{inner}</div>;
+};
+
+const SiteRow = memo(({ items, reverse }: { items: Site[]; reverse?: boolean }) => (
+  <div className={`nxh-marq${reverse ? " nxh-marq--rev" : ""}`}>
+    <div className="nxh-marq-track">
+      {[...items, ...items].map((s, i) => <SiteCard key={i} s={s} />)}
+    </div>
+  </div>
+));
+SiteRow.displayName = "SiteRow";
+
+const OurWork = () => (
+  <section className="nxh-work-sec" id="work">
+    <div className="nxh-wrap">
+      <div className="nxh-head">
+        <div>
+          <h2 className="nxh-h2">Our <em className="nxh-teal">work.</em></h2>
+          <p className="nxh-sub">Company sites, portfolios and Shopify stores, designed and built by Nexivo.</p>
+        </div>
+        <Link to="/work" className="nxh-btn nxh-btn--ghost">See all our work <IconArrow /></Link>
+      </div>
+    </div>
+    <SiteRow items={SITES_A} />
+    <SiteRow items={SITES_B} reverse />
+
+    <div className="nxh-wrap nxh-sw">
+      <div className="nxh-head nxh-head--sw">
+        <div>
+          <span className="nxh-kicker">Software development</span>
+          <h2 className="nxh-h2 nxh-h2--sm">Software we’ve <em className="nxh-teal">built.</em></h2>
+        </div>
+        <p className="nxh-sub">Dashboards, POS and booking systems running real businesses every day.</p>
+      </div>
+      <div className="nxh-sw-grid">
+        <Link to="/products/nexpos" className="nxh-sw-card nxh-sw-card--np">
+          <div className="nxh-sw-art"><img src={swNexpos} alt="NexPOS live floor, kitchen and orders dashboard" loading="lazy" decoding="async" /></div>
+          <div className="nxh-sw-info">
+            <div><b>NexPOS</b><span>Restaurant POS · live floor, kitchen display, orders &amp; reports</span></div>
+            <div className="nxh-sw-tags"><i>Web app</i><i>Tablet</i><i>Admin</i></div>
           </div>
-          <span className="nxh-work-tag">Website</span>
+        </Link>
+        <div className="nxh-sw-card nxh-sw-card--cl">
+          <div className="nxh-sw-art">
+            <img className="nxh-sw-desk" src={swClinicDash} alt="Clinic owner dashboard with bookings, visitors and schedule" loading="lazy" decoding="async" />
+            <img className="nxh-sw-phone" src={swClinicMobile} alt="The same clinic dashboard on a phone" loading="lazy" decoding="async" />
+          </div>
+          <div className="nxh-sw-info">
+            <div><b>Clinic Growth OS</b><span>Bookings, reviews &amp; Google profile for clinics</span></div>
+            <div className="nxh-sw-tags"><i>Dashboard</i><i>Mobile</i><i>WhatsApp</i></div>
+          </div>
         </div>
-        <div className="nxh-work-info">
-          <div><h3>Kora Kitchen</h3><p>Restaurant website · online reservations</p></div>
-          <span className="nxh-arrow" aria-hidden="true"><IconArrowUpRight /></span>
-        </div>
-      </Link>
+      </div>
     </div>
   </section>
 );
