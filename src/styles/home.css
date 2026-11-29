@@ -583,3 +583,34 @@ button.nxh-sw-card .nxh-sw-info span { display: block; margin-top: 4px; }
 button.nxh-sw-card .nxh-sw-tags { justify-content: flex-start; }
 @media (max-width: 1080px) { .nxh-sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media (max-width: 760px) { button.nxh-sw-card .nxh-sw-art { height: 220px; } button.nxh-sw-card:hover { transform: none; } }
+
+/* what we build — v3 layout: websites on top, AI + software below */
+.nxh-card--web { order: 0; isolation: isolate; min-height: 600px; }
+.nxh-card--web .nx-ribs { z-index: -2; }
+.nxh-card--web .nxh-card-shade { z-index: -1; background: linear-gradient(90deg, rgba(7,9,13,.9) 0%, rgba(7,9,13,.55) 40%, rgba(7,9,13,.1) 100%); }
+.nxh-card--ai { order: 1; flex: 1.35 1 560px; }
+.nxh-card--biz { order: 2; flex: 1 1 420px; }
+.nxh-card--ai .nxh-card-bg { object-position: 55% 45%; }
+.nxh-card--ai .nxh-card-shade { background: linear-gradient(180deg, rgba(7,9,13,.1) 0%, rgba(7,9,13,0) 45%, rgba(7,9,13,.9) 100%); }
+.nxh-card--biz .nxh-card-bg { opacity: .4; }
+.nxh-win-body > img { object-position: top center; }
+.nxh-win--back-l { opacity: .85; }
+.nxh-win--back-r { opacity: .85; }
+.nxh-card--web .nxh-stack { height: 520px; }
+.nxh-card--web .nxh-win--back-l { left: -2%; top: 0; width: 54%; height: 300px; transform: perspective(1400px) rotateY(16deg) rotateZ(-2deg); }
+.nxh-card--web .nxh-win--back-r { right: -4%; left: auto; top: auto; bottom: 0; width: 54%; height: 300px; transform: perspective(1400px) rotateY(-16deg) rotateZ(2deg); }
+.nxh-card--web .nxh-win--front { left: 16%; margin-left: 0; top: 96px; bottom: auto; width: 66%; height: 350px; background: #0b1612; }
+.nxh-card--web .nxh-win--front .nxh-win-body > img { object-position: left top; }
+.nxh-win .nxh-url { background: rgba(255,255,255,.06); color: #9da4af; font-size: 10.5px; }
+.nxh-ops { position: absolute; top: 64px; left: 28px; right: -70px; perspective: 1400px; }
+.nxh-ops img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,.6);
+  box-shadow: 0 40px 80px rgba(0,0,0,.6), 0 0 60px rgba(23,222,202,.18); transform: rotateY(-14deg) rotateX(6deg); transform-origin: 0 50%;
+  transition: transform .9s var(--ease); }
+.nxh-card--biz:hover .nxh-ops img { transform: rotateY(-6deg) rotateX(3deg); }
+@media (max-width: 760px) {
+  .nxh-card--web { min-height: 0; }
+  .nxh-card--web .nxh-stack { flex: 0 0 250px; height: 250px; }
+  .nxh-card--web .nxh-win--front { width: 100%; margin-left: 0; left: 0; height: 250px; }
+  .nxh-ops { top: 48px; left: 14px; right: -30px; }
+  .nxh-card--web .nx-ribs .nx-rib { width: 700%; }
+}

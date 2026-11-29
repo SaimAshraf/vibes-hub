@@ -2,12 +2,10 @@ import { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
 import { SITES, SiteCard, SoftwareShowcase, type Site } from "@/components/nexivo/WorkShowcase";
-import { NxCta, WHATSAPP, IconArrow, IconArrowUpRight, IconMail, IconWhatsApp, IconRecover } from "@/components/nexivo/NxBits";
+import { NxCta, FlowRibbons, WHATSAPP, IconArrow, IconArrowUpRight, IconMail, IconWhatsApp, IconRecover } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 
 import mark from "@/assets/home/nexivo-mark.png";
-import orb from "@/assets/home/orb.webp";
-import flow from "@/assets/home/flow.webp";
 import chip from "@/assets/home/chip.webp";
 import npWordmark from "@/assets/home/nexpos-wordmark.png";
 import npDashboard from "@/assets/home/nexpos-dashboard.webp";
@@ -17,9 +15,11 @@ import chilli from "@/assets/home/chilli.webp";
 import coke from "@/assets/home/coke.webp";
 import mint from "@/assets/home/mint.webp";
 import siteWall from "@/assets/home/site-wall.webp";
-import wFood from "@/assets/home/w-food.webp";
-import wRetail from "@/assets/home/w-retail.webp";
-import wTeam from "@/assets/home/w-team.webp";
+import aiCore from "@/assets/home/ai-core.webp";
+import opsConsole from "@/assets/home/ops-console.webp";
+import wTravel from "@/assets/home/web-mrl.webp";
+import wProperty from "@/assets/work/ms-property/01.webp";
+import wWorq from "@/assets/work/worqwize/01.webp";
 
 
 /* ==========================================================
@@ -97,16 +97,44 @@ const Build = () => {
   return (
     <section className="nxh-wrap nxh-build-sec" id="services">
       <div className="nxh-head">
-        <h2 className="nxh-h2">What we <em className="nxh-teal">build.</em></h2>
-        <span className="nxh-kicker">01 / Capabilities</span>
+        <h2 className="nxh-h2">Three engines. <em className="nxh-teal">One</em> team.</h2>
+        <span className="nxh-kicker">01 / What we build</span>
       </div>
 
       <div className="nxh-build" ref={trackRef}>
-        {/* AI agents */}
-        <Link to="/services#ai" className="nxh-card nxh-card--ai" data-index={0} data-active={isActive(0)}>
-          <img className="nxh-card-bg" src={orb} alt="" loading="lazy" decoding="async" />
+        {/* Websites — full width, on top */}
+        <Link to="/services#websites" className="nxh-card nxh-card--web" data-index={0} data-active={isActive(0)}>
+          <FlowRibbons />
           <div className="nxh-card-shade" />
-          <span className="nxh-card-num">01</span>
+          <div className="nxh-web-copy">
+            <span className="nxh-card-num">01</span>
+            <h3>Websites that <em className="nxh-grad-text">move.</em></h3>
+            <Tags items={["3D & motion", "Shopify & e-commerce", "Web apps"]} />
+          </div>
+          <div className="nxh-stack nxh-float" aria-hidden="true">
+            <div className="nxh-win nxh-win--back-l">
+              <div className="nxh-win-bar" style={{ background: "#10131a" }}><i /><i /><i /><span className="nxh-url">msproperty.pk</span></div>
+              <div className="nxh-win-body"><img src={wProperty} alt="" loading="lazy" decoding="async" /></div>
+            </div>
+            <div className="nxh-win nxh-win--back-r">
+              <div className="nxh-win-bar" style={{ background: "#120f22" }}><i /><i /><i /><span className="nxh-url">worqwize.com</span></div>
+              <div className="nxh-win-body"><img src={wWorq} alt="" loading="lazy" decoding="async" /></div>
+            </div>
+            <div className="nxh-win nxh-win--front">
+              <div className="nxh-win-bar" style={{ background: "#0b1612", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
+                <i style={{ background: "#17DECA" }} /><i style={{ background: "#25403a" }} /><i style={{ background: "#25403a" }} />
+                <span className="nxh-url">mrlproduction.com</span>
+              </div>
+              <div className="nxh-win-body"><img src={wTravel} alt="" loading="lazy" decoding="async" /></div>
+            </div>
+          </div>
+        </Link>
+
+        {/* AI agents */}
+        <Link to="/services#ai" className="nxh-card nxh-card--ai" data-index={1} data-active={isActive(1)}>
+          <img className="nxh-card-bg" src={aiCore} alt="" loading="lazy" decoding="async" />
+          <div className="nxh-card-shade" />
+          <span className="nxh-card-num">02</span>
           <div className="nxh-chip nxh-float">
             <span className="nxh-chip-ico"><IconRecover /></span>
             <span><b>Missed call recovered</b><span>Automation · follow-up sent</span></span>
@@ -121,92 +149,18 @@ const Build = () => {
         </Link>
 
         {/* Business software */}
-        <Link to="/services#software" className="nxh-card nxh-card--biz" data-index={1} data-active={isActive(1)}>
+        <Link to="/services#software" className="nxh-card nxh-card--biz" data-index={2} data-active={isActive(2)}>
           <img className="nxh-card-bg" src={chip} alt="" loading="lazy" decoding="async" />
           <div className="nxh-card-shade" />
-          <span className="nxh-card-num">02</span>
-          <div className="nxh-app nxh-float-2" aria-hidden="true">
-            <div className="nxh-app-win">
-              <div className="nxh-app-side">
-                <img src={mark} alt="" />
-                <i className="on" /><i /><i /><i />
-              </div>
-              <div className="nxh-app-main">
-                <div className="nxh-app-top"><span>Orders</span><span className="nxh-live">● Live</span></div>
-                <div className="nxh-app-kpis">
-                  <div><small>Revenue</small><b>284.5k</b></div>
-                  <div><small>Orders</small><b>128</b></div>
-                  <div><small>Growth</small><b style={{ color: "#B8FF3D" }}>+12%</b></div>
-                </div>
-                <div className="nxh-app-table">
-                  <div className="nxh-app-row nxh-app-row--head"><span>Order</span><span>Amount</span><span>Status</span></div>
-                  <div className="nxh-app-row"><span>#4821</span><span>PKR 6,400</span><span style={{ color: "#B8FF3D" }}>Paid</span></div>
-                  <div className="nxh-app-row"><span>#4820</span><span>PKR 2,150</span><span style={{ color: "#17DECA" }}>Packed</span></div>
-                  <div className="nxh-app-row nxh-app-row--m-hide"><span>#4819</span><span>PKR 9,800</span><span style={{ color: "#17DECA" }}>Shipped</span></div>
-                  <div className="nxh-app-row nxh-app-row--m-hide"><span>#4818</span><span>PKR 1,250</span><span style={{ color: "#FF4D5E" }}>Low stock</span></div>
-                </div>
-              </div>
-            </div>
+          <span className="nxh-card-num">03</span>
+          <div className="nxh-ops nxh-float-2" aria-hidden="true">
+            <img src={opsConsole} alt="" loading="lazy" decoding="async" />
           </div>
           <div className="nxh-card-foot">
-            <Tags items={["POS & ERP", "Inventory", "Data & dashboards"]} />
+            <Tags items={["ERP & POS", "APIs & integrations", "Dashboards"]} />
             <div className="nxh-card-title">
               <h3>Business <em className="nxh-teal">software</em></h3>
               <span className="nxh-arrow" aria-hidden="true"><IconArrow /></span>
-            </div>
-          </div>
-        </Link>
-
-        {/* Websites */}
-        <Link to="/services#websites" className="nxh-card nxh-card--web" data-index={2} data-active={isActive(2)}>
-          <img className="nxh-card-bg" src={flow} alt="" loading="lazy" decoding="async" />
-          <div className="nxh-card-shade" />
-          <div className="nxh-web-copy">
-            <span className="nxh-card-num">03</span>
-            <h3>Websites that <em className="nxh-grad-text">move.</em></h3>
-            <Tags items={["3D & motion", "Shopify & e-commerce", "Web apps"]} />
-          </div>
-          <div className="nxh-stack nxh-float" aria-hidden="true">
-            <div className="nxh-win nxh-win--back-l">
-              <div className="nxh-win-bar" style={{ background: "#1a1a1a" }}><i /><i /><i /></div>
-              <div className="nxh-win-body">
-                <img src={wRetail} alt="" loading="lazy" style={{ filter: "brightness(.55) saturate(.8)" }} />
-                <div style={{ position: "absolute", left: 18, top: 18, display: "flex", flexDirection: "column", gap: 8, color: "#F5F5F5" }}>
-                  <b style={{ fontSize: 11, letterSpacing: ".3em", fontWeight: 600 }}>MAISON</b>
-                  <span style={{ fontFamily: serif, fontSize: 30, lineHeight: 0.95, marginTop: 50 }}>The winter<br />edit.</span>
-                  <span style={{ alignSelf: "flex-start", padding: "6px 12px", background: "#C8A97E", color: "#111", fontSize: 10, fontWeight: 700 }}>Shop now</span>
-                </div>
-              </div>
-            </div>
-            <div className="nxh-win nxh-win--back-r">
-              <div className="nxh-win-bar" style={{ background: "#0f221d" }}><i style={{ background: "#2b4a42" }} /><i style={{ background: "#2b4a42" }} /><i style={{ background: "#2b4a42" }} /></div>
-              <div className="nxh-win-body">
-                <img src={wTeam} alt="" loading="lazy" style={{ filter: "brightness(.5)" }} />
-                <div style={{ position: "absolute", left: 18, right: 18, top: 18, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, color: "#EFFFF8", textAlign: "right" }}>
-                  <b style={{ fontSize: 12, fontWeight: 600 }}>Bloom Health</b>
-                  <span style={{ fontFamily: serif, fontSize: 28, lineHeight: 0.95, marginTop: 46 }}>Care that<br />answers.</span>
-                  <span style={{ padding: "6px 12px", borderRadius: 9999, background: "#6FE3B5", color: "#062018", fontSize: 10, fontWeight: 700 }}>Book a visit</span>
-                </div>
-              </div>
-            </div>
-            <div className="nxh-win nxh-win--front">
-              <div className="nxh-win-bar" style={{ background: "#120c08", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
-                <i style={{ background: "#FF4D5E" }} /><i style={{ background: "#3a3028" }} /><i style={{ background: "#3a3028" }} />
-                <span className="nxh-url">korakitchen.pk</span>
-              </div>
-              <div className="nxh-win-body">
-                <img src={wFood} alt="" loading="lazy" style={{ filter: "brightness(.6) saturate(.9)" }} />
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(20,12,8,.85) 0%, rgba(20,12,8,.2) 70%)" }} />
-                <div style={{ position: "absolute", left: 22, right: 22, top: 14, display: "flex", justifyContent: "space-between", fontSize: 10, color: "#F6EDE3" }}>
-                  <b style={{ fontFamily: serif, fontSize: 16, fontWeight: 400 }}>Kora Kitchen</b>
-                  <span style={{ display: "flex", gap: 14, opacity: 0.75 }}><span>Menu</span><span>Story</span><span>Visit</span></span>
-                </div>
-                <div style={{ position: "absolute", left: 22, top: 60, display: "flex", flexDirection: "column", gap: 10, color: "#F6EDE3", maxWidth: 260 }}>
-                  <span style={{ fontSize: 9, letterSpacing: ".16em", textTransform: "uppercase", color: "#F2B544" }}>Lahore · since 2019</span>
-                  <span style={{ fontFamily: serif, fontSize: 40, lineHeight: 0.92 }}>Fire, smoke &amp; <em>slow food.</em></span>
-                  <span style={{ alignSelf: "flex-start", padding: "8px 16px", borderRadius: 9999, background: "#F2B544", color: "#1A120D", fontSize: 11, fontWeight: 700 }}>Reserve a table</span>
-                </div>
-              </div>
             </div>
           </div>
         </Link>
