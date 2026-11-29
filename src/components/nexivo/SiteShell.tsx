@@ -33,7 +33,7 @@ export const SiteShell = () => {
         <Navbar />
         <main key={pathname} className="page-enter"><Outlet /></main>
         <Footer />
-        <CaseViewerRoot key={pathname} />
+        <CaseViewerRoot key={`case-${pathname}`} />
       </div>
     </LetsTalkProvider>
   );
