@@ -252,6 +252,7 @@ const Home = () => {
   }, []);
   return (
     <div className="nxh">
+      <div className="nxh-progress" aria-hidden="true" />
       <Hero />
       <Build />
       <NexPos />
