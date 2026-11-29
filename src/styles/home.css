@@ -614,3 +614,70 @@ button.nxh-sw-card .nxh-sw-tags { justify-content: flex-start; }
   .nxh-ops { top: 48px; left: 14px; right: -30px; }
   .nxh-card--web .nx-ribs .nx-rib { width: 700%; }
 }
+
+/* ==========================================================
+   SCROLL-LINKED MOTION (homepage)
+   Driven by CSS scroll timelines: runs on the compositor, no JS,
+   no scroll listeners. Only translate / scale / rotate / opacity on
+   elements that the reveal system does not touch. Browsers without
+   scroll timelines simply show the static layout.
+   ========================================================== */
+.nxh-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* reading progress */
+    .nxh-progress { display: block; position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 70; pointer-events: none;
+      background: linear-gradient(90deg, #17deca, #b8ff3d); transform-origin: 0 50%;
+      animation: nxs-grow linear both; animation-timeline: scroll(root); }
+    @keyframes nxs-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* hero: wordmark lifts away, wall drifts slower than the page */
+    .nxh-hero-in { animation: nxs-hero-out linear both; animation-timeline: scroll(root); animation-range: 0 85vh; }
+    @keyframes nxs-hero-out { to { translate: 0 -120px; scale: .9; } }
+    .nxh-wall-plane { animation: nxs-wall linear both; animation-timeline: scroll(root); animation-range: 0 120vh; }
+    @keyframes nxs-wall { to { translate: 0 220px; } }
+
+    /* capability cards: wide card leans back into place, the pair rises */
+    @media (min-width: 761px) {
+      .nxh-build > .nxh-card { transform-origin: 50% 100%; animation: nxs-card linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      .nxh-build > .nxh-card--ai { animation-name: nxs-card-l; }
+      .nxh-build > .nxh-card--biz { animation-name: nxs-card-r; }
+      @keyframes nxs-card { from { scale: .9; rotate: x 14deg; } to { scale: 1; rotate: x 0deg; } }
+      @keyframes nxs-card-l { from { translate: -60px 80px; rotate: -2deg; } to { translate: 0 0; rotate: 0deg; } }
+      @keyframes nxs-card-r { from { translate: 60px 80px; rotate: 2deg; } to { translate: 0 0; rotate: 0deg; } }
+
+      /* website windows separate at different speeds */
+      .nxh-card--web .nxh-win--back-l { animation: nxs-par-a linear both; animation-timeline: view(); }
+      .nxh-card--web .nxh-win--back-r { animation: nxs-par-b linear both; animation-timeline: view(); }
+      .nxh-card--web .nxh-win--front { animation: nxs-par-c linear both; animation-timeline: view(); }
+      @keyframes nxs-par-a { from { translate: 40px 70px; } to { translate: -50px -60px; } }
+      @keyframes nxs-par-b { from { translate: -40px -30px; } to { translate: 50px 60px; } }
+      @keyframes nxs-par-c { from { translate: 0 50px; } to { translate: 0 -40px; } }
+
+      /* AI core turns slowly, ops console slides in */
+      .nxh-card--ai .nxh-card-bg { animation: nxs-core linear both; animation-timeline: view(); }
+      @keyframes nxs-core { from { rotate: -10deg; scale: 1.18; } to { rotate: 8deg; scale: 1.02; } }
+      .nxh-card--biz .nxh-ops { animation: nxs-ops linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+      @keyframes nxs-ops { from { translate: 120px 40px; opacity: .2; } to { translate: 0 0; opacity: 1; } }
+
+      /* NexPOS art floats up through the section */
+      .nxh-np-art { animation: nxs-np linear both; animation-timeline: view(); }
+      @keyframes nxs-np { from { translate: 0 90px; } to { translate: 0 -60px; } }
+      .nxh-food--chilli { animation: nxs-chilli linear both; animation-timeline: view(); }
+      @keyframes nxs-chilli { from { translate: -30px 60px; rotate: -30deg; } to { translate: 30px -60px; rotate: 20deg; } }
+      .nxh-food--mint { animation: nxs-mint linear both; animation-timeline: view(); }
+      @keyframes nxs-mint { from { translate: 0 80px; rotate: 0deg; } to { translate: 0 -80px; rotate: 90deg; } }
+    }
+
+    /* our work rows slide against each other while scrolling */
+    .nxh-marq { view-timeline: --row y; }
+    .nxh-marq-track { translate: 0 0; animation: nxh-marq 70s linear infinite, nxs-row-a linear both; animation-timeline: auto, --row; }
+    .nxh-marq--rev .nxh-marq-track { animation: nxh-marq 80s linear infinite reverse, nxs-row-b linear both; animation-timeline: auto, --row; }
+    @keyframes nxs-row-a { from { translate: 160px 0; } to { translate: -160px 0; } }
+    @keyframes nxs-row-b { from { translate: -160px 0; } to { translate: 160px 0; } }
+
+    /* closing band opens up */
+    .nxh-cta { animation: nxs-cta linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes nxs-cta { from { scale: .9; translate: 0 40px; } to { scale: 1; translate: 0 0; } }
+  }
+}
