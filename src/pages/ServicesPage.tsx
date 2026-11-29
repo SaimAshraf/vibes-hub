@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Bot, ChartNoAxesCombined, FileText, Globe, Megaphone, PhoneCall, UserCheck, Users, CalendarCheck } from "lucide-react";
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
 import { SITES } from "@/components/nexivo/WorkShowcase";
+import { openCase } from "@/components/nexivo/CaseViewer";
 import { NxCta, WHATSAPP, IconArrow, IconArrowUpRight, IconCheck, IconMail, IconWhatsApp, useInView, usePointerDepth, Deck } from "@/components/nexivo/NxBits";
 import "@/styles/home.css";
 import "@/styles/nx-pages.css";
@@ -22,7 +23,7 @@ import indTeam from "@/assets/svc/ind-team.webp";
 
 const site = (name: string) => SITES.find((s) => s.name === name)!;
 const heroSite = site("Saffron & Smoke");
-const fan = [site("Kova Skin"), site("Smash Club"), site("Studio Halden")];
+const fan = [site("Sultan Enterprises"), site("MS Property Hub"), site("Kova Skin")];
 
 /* ---------- small building blocks ---------- */
 const Ticks = ({ items }: { items: string[] }) => (
@@ -133,7 +134,7 @@ const WebArt = () => (
     <img className="nxs-art-bg" src={neonDash} alt="" loading="lazy" decoding="async" />
     <div className="nxs-fan">
       {fan.map((s, i) => (
-        <figure key={s.name} className={`nxs-fan-card nxs-fan-card--${i}`}>
+        <figure key={s.name} className={`nxs-fan-card nxs-fan-card--${i}`} onClick={() => openCase(s.slug)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && openCase(s.slug)} aria-label={`Open ${s.name}`}>
           <div className="nxs-browser"><span /><span /><span /><em>{s.url}</em></div>
           <img src={s.img} alt={`${s.name} — ${s.kind.toLowerCase()}`} loading="lazy" decoding="async" />
         </figure>

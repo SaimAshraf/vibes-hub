@@ -35,7 +35,7 @@ const WorkPage = () => {
 
       {filter !== "software" && (
         <section className="nxh-wrap nxh-wp-grid" aria-label="Websites">
-          {sites.map((s, i) => <SiteCard key={s.name} s={s} eager={i < 2} />)}
+          {sites.map((s, i) => <SiteCard list={sites} key={s.name} s={s} eager={i < 2} />)}
         </section>
       )}
 

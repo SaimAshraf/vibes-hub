@@ -1,0 +1,106 @@
+/* Case-study details shown when a project in "Our work" is opened. */
+export type WorkCase = {
+  year: string;
+  where: string;
+  accent: string;
+  summary: string;
+  built: string[];
+  pages: string[];
+  stack: string[];
+  stats: [string, string][];
+};
+
+export const CASES: Record<string, WorkCase> = {
+  "ms-property": {
+    year: "2026", where: "DHA & Clifton, Karachi", accent: "#C9A14A",
+    summary: "A premium real-estate website for buyers, tenants and overseas Pakistanis, plus a private agent portal that runs listings, clients and commissions.",
+    built: ["Buy / rent search with live filters and map", "Property pages with paperwork checks and visit booking", "Agent portal: pipeline, clients, money and listings", "WhatsApp-first enquiries with Urdu touches"],
+    pages: ["Home", "Who we are", "Homes for sale", "Sea-facing homes", "Area guide", "Renting", "Overseas buyers", "Sell or let", "Search results", "Property detail", "Paperwork & payments", "Agent overview", "Clients & access", "Post a listing", "Mobile"],
+    stack: ["React", "Admin portal", "WhatsApp", "Maps"],
+    stats: [["15", "screens designed"], ["2", "sides: public & agents"], ["1", "portal for the whole team"]],
+  },
+  sultan: {
+    year: "2026", where: "Hazara Town, Quetta", accent: "#E3141B",
+    summary: "A courier website that lets customers book, track and pay from their phone, from a Quetta counter to anywhere in the world.",
+    built: ["Shipment tracking by number", "Instant quotes by destination and weight", "Online booking and pickup requests", "Invoices and COD for e-commerce sellers"],
+    pages: ["Home", "Track, quote & book", "What we deliver", "Gifts from Quetta", "Coverage & transit", "How it works", "Visit us", "Book a pickup", "Mobile"],
+    stack: ["Website", "Tracking", "Quotes", "WhatsApp"],
+    stats: [["6", "destination regions"], ["4", "self-service tools"], ["1–7", "day transit table"]],
+  },
+  nexpos: {
+    year: "2026", where: "Pakistan", accent: "#E3372D",
+    summary: "The website and the product behind it: a restaurant POS with live floor, kitchen display, QR ordering and owner reports.",
+    built: ["Marketing site with pricing and demo booking", "Live floor and table management", "Kitchen display and order flow", "Owner dashboard and modules"],
+    pages: ["Website", "Modules", "Live dashboard", "Owner view", "Live floor"],
+    stack: ["Web app", "Tablet", "Offline sync", "FBR / PRA"],
+    stats: [["22", "modules"], ["3", "portals"], ["Rs 2,999", "from / month"]],
+  },
+  worqwize: {
+    year: "2026", where: "Field-service SaaS", accent: "#8F6BFF",
+    summary: "A redesign concept for a field-service platform: one command centre for jobs, technicians, quotes and invoices.",
+    built: ["Story-led homepage with product walkthrough", "Feature sections for each team", "Live product UI in the page", "Pricing and demo call to action"],
+    pages: ["Hero", "Operations", "Features", "Product UI", "Request to revenue", "Who it's for", "Numbers", "Call to action"],
+    stack: ["Marketing site", "Product UI", "Motion"],
+    stats: [["10k+", "jobs shown in demo"], ["8", "sections"], ["1", "clear CTA path"]],
+  },
+  smash: {
+    year: "2026", where: "Lahore", accent: "#E8361E",
+    summary: "A loud, fast burger store: order in three taps, then watch the rider come to you.",
+    built: ["Menu with quick add to cart", "Deals and combos", "Live order tracking", "Delivery zones and free-delivery banner"],
+    pages: ["Home", "Menu", "Live tracking"], stack: ["Shopify", "Delivery app"], stats: [["30", "min delivery promise"], ["3", "taps to order"], ["4", "menu categories"]],
+  },
+  iris: {
+    year: "2026", where: "Berlin", accent: "#B98CFF",
+    summary: "Portfolio for a 3D and motion studio, built to show launch work at full size and win tech clients.",
+    built: ["Full-bleed project grid", "Services with timelines", "Case cards with motion", "Booking status in the nav"],
+    pages: ["Home", "Recent launches", "Services"], stack: ["Portfolio", "WebGL-ready"], stats: [["48", "launches shown"], ["3", "service lines"], ["1", "booking CTA"]],
+  },
+  ledgerly: {
+    year: "2026", where: "SaaS", accent: "#4B5BFF",
+    summary: "Finance software site that explains invoices, payroll and forecasts with real product UI instead of stock art.",
+    built: ["Product-led hero", "Bento feature grid", "Pricing in PKR", "Free-trial flow"],
+    pages: ["Home", "Features", "Pricing"], stack: ["SaaS site", "Product UI"], stats: [["3", "plans"], ["4", "core features"], ["0", "stock photos"]],
+  },
+  kova: {
+    year: "2026", where: "Skincare", accent: "#6C8A5B",
+    summary: "A calm skincare store built around a three-step ritual, with subscriptions and ingredient-first product pages.",
+    built: ["Ritual-based shopping", "Product page with sizes and refills", "Subscribe and save", "Reviews and ingredients"],
+    pages: ["Home", "The ritual", "Product page"], stack: ["Shopify", "Subscriptions"], stats: [["4.9★", "rating shown"], ["14", "products"], ["15%", "subscribe saving"]],
+  },
+  saffron: {
+    year: "2026", where: "Islamabad", accent: "#E0A23B",
+    summary: "A charcoal restaurant site with a warm, editorial menu and table booking straight to WhatsApp.",
+    built: ["Story-led hero", "Menu by kitchen", "Table booking", "Private dining"],
+    pages: ["Home", "Menu", "Reservations"], stack: ["Website", "WhatsApp booking"], stats: [["40", "years of recipes"], ["2–40", "guests per booking"], ["4", "menu sections"]],
+  },
+  halden: {
+    year: "2026", where: "Lahore · Dubai", accent: "#A47A44",
+    summary: "Portfolio for an interior studio: big photography, project index and a clear four-step process.",
+    built: ["Project index", "Filterable gallery", "Process section", "Enquiry flow"],
+    pages: ["Home", "Selected work", "Process"], stack: ["Portfolio", "CMS"], stats: [["5", "featured projects"], ["4", "process steps"], ["1", "lead designer per job"]],
+  },
+  northline: {
+    year: "2026", where: "Karachi", accent: "#FF8A1F",
+    summary: "Logistics company site with tracking up front, services by shipment type and city coverage.",
+    built: ["Tracking in the hero", "Shipment timeline", "Service cards", "Coverage list"],
+    pages: ["Home", "Tracking", "Services"], stack: ["Website", "Tracking API"], stats: [["120+", "cities"], ["98.6%", "on-time shown"], ["4", "services"]],
+  },
+  roast: {
+    year: "2026", where: "Coffee", accent: "#F2A93B",
+    summary: "Bold coffee store with weekly roasts and a build-your-own subscription.",
+    built: ["Weekly roast drop", "Product cards with tasting notes", "Subscription builder", "Free-delivery logic"],
+    pages: ["Home", "Weekly roasts", "Subscription"], stack: ["Shopify", "Subscriptions"], stats: [["3", "roasts a week"], ["48h", "roast to door"], ["15%", "subscriber saving"]],
+  },
+  meridian: {
+    year: "2026", where: "Lahore", accent: "#9A7A4E",
+    summary: "A quiet-luxury hotel site with room booking, dining and spa, made to feel like the stay itself.",
+    built: ["Availability search", "Room pages with rates", "Dining and spa", "Offers"],
+    pages: ["Home", "Rooms", "Amenities"], stack: ["Website", "Booking engine"], stats: [["48", "rooms"], ["3", "room types"], ["4", "amenities"]],
+  },
+  fernhill: {
+    year: "2026", where: "Advisory", accent: "#E7B75F",
+    summary: "Site for a fractional CFO: clear services, proof in numbers and an easy first call.",
+    built: ["Service cards with pricing", "Client results", "Testimonial", "Booking a call"],
+    pages: ["Home", "Services", "Results"], stack: ["Website", "Calendar booking"], stats: [["3.2×", "faster close"], ["$4M", "round supported"], ["18 mo", "runway visible"]],
+  },
+};

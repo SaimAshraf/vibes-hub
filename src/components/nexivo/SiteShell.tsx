@@ -5,6 +5,7 @@ import { Footer } from "./Footer";
 import { BootScreen, RouteProgress } from "./Motion";
 import { LetsTalkProvider } from "./LetsTalk";
 import { useReveal } from "./NxBits";
+import { CaseViewerRoot } from "./CaseViewer";
 
 export const SiteShell = () => {
   const { pathname, hash } = useLocation();
@@ -32,6 +33,7 @@ export const SiteShell = () => {
         <Navbar />
         <main key={pathname} className="page-enter"><Outlet /></main>
         <Footer />
+        <CaseViewerRoot key={pathname} />
       </div>
     </LetsTalkProvider>
   );
