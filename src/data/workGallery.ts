@@ -1,7 +1,21 @@
 /* Generated list of case-study screens for the Our work viewer. */
+import w_bizzops_01 from "@/assets/work/bizzops/01.webp";
+import w_bizzops_02 from "@/assets/work/bizzops/02.webp";
+import w_bizzops_03 from "@/assets/work/bizzops/03.webp";
+import w_bizzops_04 from "@/assets/work/bizzops/04.webp";
+import w_clinic_01 from "@/assets/work/clinic/01.webp";
+import w_clinic_02 from "@/assets/work/clinic/02.webp";
+import w_clinic_03 from "@/assets/work/clinic/03.webp";
+import w_clinic_04 from "@/assets/work/clinic/04.webp";
+import w_clinic_05 from "@/assets/work/clinic/05.webp";
+import w_clinic_06 from "@/assets/work/clinic/06.webp";
 import w_fernhill_01 from "@/assets/work/fernhill/01.webp";
 import w_fernhill_02 from "@/assets/work/fernhill/02.webp";
 import w_fernhill_03 from "@/assets/work/fernhill/03.webp";
+import w_fms_01 from "@/assets/work/fms/01.webp";
+import w_fms_02 from "@/assets/work/fms/02.webp";
+import w_fms_03 from "@/assets/work/fms/03.webp";
+import w_fms_04 from "@/assets/work/fms/04.webp";
 import w_halden_01 from "@/assets/work/halden/01.webp";
 import w_halden_02 from "@/assets/work/halden/02.webp";
 import w_halden_03 from "@/assets/work/halden/03.webp";
@@ -17,6 +31,10 @@ import w_ledgerly_03 from "@/assets/work/ledgerly/03.webp";
 import w_meridian_01 from "@/assets/work/meridian/01.webp";
 import w_meridian_02 from "@/assets/work/meridian/02.webp";
 import w_meridian_03 from "@/assets/work/meridian/03.webp";
+import w_mess_erp_01 from "@/assets/work/mess-erp/01.webp";
+import w_mess_erp_02 from "@/assets/work/mess-erp/02.webp";
+import w_mess_erp_03 from "@/assets/work/mess-erp/03.webp";
+import w_mess_erp_04 from "@/assets/work/mess-erp/04.webp";
 import w_ms_property_01 from "@/assets/work/ms-property/01.webp";
 import w_ms_property_02 from "@/assets/work/ms-property/02.webp";
 import w_ms_property_03 from "@/assets/work/ms-property/03.webp";
@@ -35,6 +53,10 @@ import w_ms_property_15 from "@/assets/work/ms-property/15.webp";
 import w_northline_01 from "@/assets/work/northline/01.webp";
 import w_northline_02 from "@/assets/work/northline/02.webp";
 import w_northline_03 from "@/assets/work/northline/03.webp";
+import w_pims_01 from "@/assets/work/pims/01.webp";
+import w_pims_02 from "@/assets/work/pims/02.webp";
+import w_pims_03 from "@/assets/work/pims/03.webp";
+import w_pims_04 from "@/assets/work/pims/04.webp";
 import w_roast_01 from "@/assets/work/roast/01.webp";
 import w_roast_02 from "@/assets/work/roast/02.webp";
 import w_roast_03 from "@/assets/work/roast/03.webp";
@@ -68,14 +90,19 @@ import npDash from "@/assets/home/nexpos-dashboard.webp";
 import npFloor from "@/assets/home/work/sw-nexpos-floor.webp";
 
 export const GALLERY: Record<string, string[]> = {
+  "bizzops": [w_bizzops_01, w_bizzops_02, w_bizzops_03, w_bizzops_04],
+  "clinic": [w_clinic_01, w_clinic_02, w_clinic_03, w_clinic_04, w_clinic_05, w_clinic_06],
   "fernhill": [w_fernhill_01, w_fernhill_02, w_fernhill_03],
+  "fms": [w_fms_01, w_fms_02, w_fms_03, w_fms_04],
   "halden": [w_halden_01, w_halden_02, w_halden_03],
   "iris": [w_iris_01, w_iris_02, w_iris_03],
   "kova": [w_kova_01, w_kova_02, w_kova_03],
   "ledgerly": [w_ledgerly_01, w_ledgerly_02, w_ledgerly_03],
   "meridian": [w_meridian_01, w_meridian_02, w_meridian_03],
+  "mess-erp": [w_mess_erp_01, w_mess_erp_02, w_mess_erp_03, w_mess_erp_04],
   "ms-property": [w_ms_property_01, w_ms_property_02, w_ms_property_03, w_ms_property_04, w_ms_property_05, w_ms_property_06, w_ms_property_07, w_ms_property_08, w_ms_property_09, w_ms_property_10, w_ms_property_11, w_ms_property_12, w_ms_property_13, w_ms_property_14, w_ms_property_15],
   "northline": [w_northline_01, w_northline_02, w_northline_03],
+  "pims": [w_pims_01, w_pims_02, w_pims_03, w_pims_04],
   "roast": [w_roast_01, w_roast_02, w_roast_03],
   "saffron": [w_saffron_01, w_saffron_02, w_saffron_03],
   "smash": [w_smash_01, w_smash_02, w_smash_03],

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import type { CSSProperties } from "react";
 import { Deck } from "@/components/nexivo/NxBits";
 import sNexpos from "@/assets/home/work/site-nexpos-site.webp";
 import sSmash from "@/assets/home/work/site-smash.webp";
@@ -59,7 +59,18 @@ export const SiteCard = ({ s, eager = false, list }: { s: Site; eager?: boolean;
 export const siteBySlug = (slug: string) => SITES.find((s) => s.slug === slug);
 export const caseOf = (slug: string) => CASES[slug];
 
-/** "Software we've built" — real screenshots only. */
+/** Software and products we've built. Each card opens the same case viewer. */
+export type Soft = { slug: string; img: string; name: string; kind: string; url: string; line: string; tags: string[]; accent: string };
+export const SOFTWARE: Soft[] = [
+  { slug: "nexpos", img: swNexpos, name: "NexPOS", kind: "Restaurant POS", url: "app.nexposltd.com", line: "Live floor, kitchen display, QR orders & reports", tags: ["Web app", "Tablet", "Offline"], accent: "#E3372D" },
+  { slug: "bizzops", img: GALLERY.bizzops[0], name: "BizzOps", kind: "E-commerce ERP", url: "app.thebizzops.com", line: "Orders, stock, couriers, riders & finance", tags: ["ERP", "Rider app", "Courier APIs"], accent: "#17DECA" },
+  { slug: "fms", img: GALLERY.fms[0], name: "FMS", kind: "Factory management", url: "fms.nexivo.app", line: "Recipes, batches, cartons & full traceability", tags: ["Production", "QC", "Purchasing"], accent: "#B8FF3D" },
+  { slug: "mess-erp", img: GALLERY["mess-erp"][0], name: "Mess ERP", kind: "Hospitality operations", url: "mess.nexivo.app", line: "Rooms, halls, food, members & billing", tags: ["Rooms", "Events", "Billing"], accent: "#FFB547" },
+  { slug: "pims", img: GALLERY.pims[0], name: "PIMS", kind: "Production inventory", url: "pims.nexivo.app", line: "Materials, formulas, batches & audit trail", tags: ["Formulas", "Batches", "Audit"], accent: "#8F84FF" },
+  { slug: "clinic", img: swClinicDash, name: "Clinic Growth OS", kind: "Clinic growth system", url: "clinic.nexivo.app", line: "Bookings, patients, reviews & Google profile", tags: ["Website", "Dashboard", "Mobile"], accent: "#17DECA" },
+];
+const SOFT_ORDER = SOFTWARE.map((x) => x.slug);
+
 export const SoftwareShowcase = ({ heading = true }: { heading?: boolean }) => (
   <div className="nxh-sw-block">
     {heading && (
@@ -68,27 +79,27 @@ export const SoftwareShowcase = ({ heading = true }: { heading?: boolean }) => (
           <span className="nxh-kicker">Software development</span>
           <h2 className="nxh-h2 nxh-h2--sm">Software we’ve <em className="nxh-teal">built.</em></h2>
         </div>
-        <p className="nxh-sub">Dashboards, POS and booking systems running real businesses every day.</p>
+        <p className="nxh-sub">Our own products and the systems behind real businesses. Tap one to look inside.</p>
       </div>
     )}
     <Deck className="nxh-sw-grid" label="Software we have built">
-      <Link to="/products/nexpos" className="nxh-sw-card nxh-sw-card--np">
-        <div className="nxh-sw-art"><img src={swNexpos} alt="NexPOS live floor, kitchen and orders dashboard" loading="lazy" decoding="async" /></div>
-        <div className="nxh-sw-info">
-          <div><b>NexPOS</b><span>Restaurant POS · live floor, kitchen display, orders &amp; reports</span></div>
-          <div className="nxh-sw-tags"><i>Web app</i><i>Tablet</i><i>Admin</i></div>
-        </div>
-      </Link>
-      <div className="nxh-sw-card nxh-sw-card--cl">
-        <div className="nxh-sw-art">
-          <img className="nxh-sw-desk" src={swClinicDash} alt="Clinic owner dashboard with bookings, visitors and schedule" loading="lazy" decoding="async" />
-          <img className="nxh-sw-phone" src={swClinicMobile} alt="The same clinic dashboard on a phone" loading="lazy" decoding="async" />
-        </div>
-        <div className="nxh-sw-info">
-          <div><b>Clinic Growth OS</b><span>Bookings, reviews &amp; Google profile for clinics</span></div>
-          <div className="nxh-sw-tags"><i>Dashboard</i><i>Mobile</i><i>WhatsApp</i></div>
-        </div>
-      </div>
+      {SOFTWARE.map((x) => (
+        <button key={x.slug} type="button" className="nxh-sw-card" style={{ "--ac": x.accent } as CSSProperties}
+          onClick={() => openCase(x.slug, SOFT_ORDER)} aria-label={`Open ${x.name}`}>
+          <div className="nxh-sw-art">
+            <div className="nxh-sw-win">
+              <div className="nxh-sc-bar"><i /><i /><i /><span>{x.url}</span></div>
+              <img src={x.img} alt={`${x.name} interface`} loading="lazy" decoding="async" />
+            </div>
+            {x.slug === "clinic" && <img className="nxh-sw-phone" src={swClinicMobile} alt="" loading="lazy" decoding="async" />}
+            <span className="nxh-sc-open"><em>{GALLERY[x.slug]?.length ?? 1} screens</em>Look inside</span>
+          </div>
+          <div className="nxh-sw-info">
+            <div><small>{x.kind}</small><b>{x.name}</b><span>{x.line}</span></div>
+            <div className="nxh-sw-tags">{x.tags.map((t) => <i key={t}>{t}</i>)}</div>
+          </div>
+        </button>
+      ))}
     </Deck>
   </div>
 );

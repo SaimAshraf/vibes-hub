@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NxCta } from "@/components/nexivo/NxBits";
-import { SITES, SiteCard, SoftwareShowcase, type SiteCategory } from "@/components/nexivo/WorkShowcase";
+import { SITES, SOFTWARE, SiteCard, SoftwareShowcase, type SiteCategory } from "@/components/nexivo/WorkShowcase";
 import "@/styles/home.css";
 
 type Filter = "all" | SiteCategory | "software";
@@ -16,7 +16,7 @@ const WorkPage = () => {
   const [filter, setFilter] = useState<Filter>("all");
   useEffect(() => { document.title = "Our Work — Websites & Software by Nexivo"; }, []);
   const sites = filter === "all" ? SITES : SITES.filter((s) => s.category === filter);
-  const count = (f: Filter) => f === "all" ? SITES.length + 2 : f === "software" ? 2 : SITES.filter((s) => s.category === f).length;
+  const count = (f: Filter) => f === "all" ? SITES.length + SOFTWARE.length : f === "software" ? SOFTWARE.length : SITES.filter((s) => s.category === f).length;
 
   return (
     <div className="nxh nxh-wp">
