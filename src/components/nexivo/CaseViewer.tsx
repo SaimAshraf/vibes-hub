@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { SITES } from "@/components/nexivo/WorkShowcase";
+import { SITES, SOFTWARE } from "@/components/nexivo/WorkShowcase";
 import { GALLERY } from "@/data/workGallery";
 import { CASES } from "@/data/workCases";
 import { useLetsTalk } from "@/components/nexivo/LetsTalk";
@@ -23,7 +23,10 @@ const Arrow = ({ dir }: { dir: "l" | "r" }) => (
 );
 
 const Viewer = ({ slug, order }: { slug: string; order: string[] }) => {
-  const site = SITES.find((s) => s.slug === slug)!;
+  const sw = SOFTWARE.find((s) => s.slug === slug);
+  const site = order.every((o) => SOFTWARE.some((x) => x.slug === o)) && sw
+    ? { name: sw.name, kind: sw.kind, url: sw.url, img: sw.img, concept: false, product: true }
+    : { ...(SITES.find((s) => s.slug === slug) ?? SITES[0]), product: false };
   const c = CASES[slug];
   const shots = GALLERY[slug] ?? [site.img];
   const { open: openTalk } = useLetsTalk();
@@ -100,7 +103,7 @@ const Viewer = ({ slug, order }: { slug: string; order: string[] }) => {
         </section>
 
         <aside className="cv-info">
-          <div className="cv-chips"><span className="cv-chip cv-chip--ac">{site.kind}</span>{site.concept ? <span className="cv-chip">Concept</span> : <span className="cv-chip cv-chip--live"><i />Client project</span>}</div>
+          <div className="cv-chips"><span className="cv-chip cv-chip--ac">{site.kind}</span>{site.concept ? <span className="cv-chip">Concept</span> : <span className="cv-chip cv-chip--live"><i />{site.product ? "Nexivo software" : "Client project"}</span>}</div>
           <h2>{site.name}</h2>
           <p className="cv-meta">{c?.where} · {c?.year}</p>
           <p className="cv-sum">{c?.summary}</p>
@@ -113,7 +116,7 @@ const Viewer = ({ slug, order }: { slug: string; order: string[] }) => {
               <div className="cv-stack">{c.stack.map((t) => <span key={t}>{t}</span>)}</div>
             </>
           )}
-          <button type="button" className="nxh-btn nxh-btn--grad cv-cta" onClick={() => { closeCase(); openTalk(); }}>Build something like this</button>
+          <button type="button" className="nxh-btn nxh-btn--grad cv-cta" onClick={() => { closeCase(); openTalk(); }}>{site.product ? `Book a ${site.name} demo` : "Build something like this"}</button>
         </aside>
       </div>
     </div>
