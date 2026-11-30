@@ -164,6 +164,8 @@ export const useReveal = (key: string) => {
       for (const el of els) {
         // anything already on screen at load stays put — no flash
         if (el.getBoundingClientRect().top < vh * 0.9) continue;
+        // cards inside sideways scrollers stay put: they would otherwise sit hidden until swiped to
+        if (el.closest(".nx-deck, .nxh-build, .nxh-marq")) continue;
         const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
         const i = Math.min(sibs.indexOf(el), 5);
         el.style.setProperty("--rvd", `${Math.max(0, i) * 80}ms`);
