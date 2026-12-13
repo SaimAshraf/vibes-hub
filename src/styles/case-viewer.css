@@ -107,3 +107,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .cv, .cv-body { animation: none; } .cv-shot { transition: none; } }
 .cv .cv-cta { color: #07090d; }
+
+/* phone fix (14 Dec): keep the screens pinned at the top while the details scroll,
+   so it is always clear which project is open */
+@media (max-width: 760px) {
+  .cv-stage { position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid rgba(242,245,247,.06); box-shadow: 0 14px 24px -18px rgba(0,0,0,.9); }
+  .cv-info { position: relative; z-index: 1; }
+}

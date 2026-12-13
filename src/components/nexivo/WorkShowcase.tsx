@@ -11,7 +11,6 @@ import sSaffron from "@/assets/home/work/site-saffron.webp";
 import sRoast from "@/assets/home/work/site-roast.webp";
 import sHalden from "@/assets/home/work/site-halden.webp";
 import sMeridian from "@/assets/home/work/site-meridian.webp";
-import sFernhill from "@/assets/home/work/site-fernhill.webp";
 import swNexpos from "@/assets/home/work/sw-nexpos-floor.webp";
 import swClinicDash from "@/assets/home/work/sw-clinic-dash.webp";
 import swClinicMobile from "@/assets/home/work/sw-clinic-mobile.webp";
@@ -23,12 +22,16 @@ import { openCase } from "@/components/nexivo/CaseViewer";
 export type SiteCategory = "company" | "portfolio" | "shopify";
 export type Site = { slug: string; img: string; name: string; kind: string; url: string; category: SiteCategory; concept?: boolean };
 
-/** Every website in the portfolio. Order = order shown on the Our work page. */
+/** Every website in the portfolio. Newest first: add new work at the top.
+ *  The homepage strips and the Our work page both read this list, so one edit updates both. */
 export const SITES: Site[] = [
+  { slug: "worqwize-2", img: GALLERY["worqwize-2"][0], name: "WorqWize 2.0", kind: "SaaS website · 14 pages", url: "worqwize.com", category: "company", concept: true },
+  { slug: "cubeone", img: GALLERY.cubeone[0], name: "Cube One", kind: "Software company website", url: "cubeone.io", category: "company", concept: true },
+  { slug: "digitaldigitz", img: GALLERY.digitaldigitz[0], name: "DigitalDigitz", kind: "Group website", url: "digitaldigitz.com", category: "company", concept: true },
   { slug: "ms-property", img: GALLERY["ms-property"][0], name: "MS Property Hub", kind: "Real estate + agent portal", url: "msproperty.pk", category: "company" },
   { slug: "sultan", img: GALLERY.sultan[0], name: "Sultan Enterprises", kind: "Courier website", url: "sultanenterprises.pk", category: "company" },
   { slug: "nexpos", img: sNexpos, name: "NexPOS", kind: "Company website", url: "nexposltd.com", category: "company" },
-  { slug: "worqwize", img: sWorqwize, name: "WorqWize", kind: "SaaS website", url: "worqwize.com", category: "company", concept: true },
+  { slug: "worqwize", img: sWorqwize, name: "WorqWize 1.0", kind: "SaaS website", url: "worqwize.com", category: "company", concept: true },
   { slug: "smash", img: sSmash, name: "Smash Club", kind: "Shopify store", url: "smashclub.pk", category: "shopify", concept: true },
   { slug: "iris", img: sIris, name: "Iris Vale", kind: "Portfolio", url: "irisvale.studio", category: "portfolio", concept: true },
   { slug: "ledgerly", img: sLedgerly, name: "Ledgerly", kind: "SaaS website", url: "ledgerly.io", category: "company", concept: true },
@@ -38,7 +41,6 @@ export const SITES: Site[] = [
   { slug: "northline", img: sNorthline, name: "Northline", kind: "Logistics company", url: "northline.pk", category: "company", concept: true },
   { slug: "roast", img: sRoast, name: "Roast Theory", kind: "Shopify store", url: "roasttheory.coffee", category: "shopify", concept: true },
   { slug: "meridian", img: sMeridian, name: "Meridian Hotel", kind: "Hospitality", url: "meridianhotel.pk", category: "company", concept: true },
-  { slug: "fernhill", img: sFernhill, name: "Fernhill Advisory", kind: "Portfolio", url: "fernhill.co", category: "portfolio", concept: true },
 ];
 
 /** A website card. Clicking it opens the case viewer with more screens and details. */
@@ -62,6 +64,7 @@ export const caseOf = (slug: string) => CASES[slug];
 /** Software and products we've built. Each card opens the same case viewer. */
 export type Soft = { slug: string; img: string; name: string; kind: string; url: string; line: string; tags: string[]; accent: string };
 export const SOFTWARE: Soft[] = [
+  { slug: "bricksand", img: GALLERY.bricksand[1], name: "Brick & Sand", kind: "Construction site register", url: "brick-sand-portal.vercel.app", line: "Site work, materials & live cost from the phone", tags: ["Mobile-first", "Live costs", "PDF reports"], accent: "#D2603F" },
   { slug: "nexpos", img: swNexpos, name: "NexPOS", kind: "Restaurant POS", url: "app.nexposltd.com", line: "Live floor, kitchen display, QR orders & reports", tags: ["Web app", "Tablet", "Offline"], accent: "#E3372D" },
   { slug: "bizzops", img: GALLERY.bizzops[0], name: "BizzOps", kind: "E-commerce ERP", url: "app.thebizzops.com", line: "Orders, stock, couriers, riders & finance", tags: ["ERP", "Rider app", "Courier APIs"], accent: "#17DECA" },
   { slug: "fms", img: GALLERY.fms[0], name: "FMS", kind: "Factory management", url: "fms.nexivo.app", line: "Recipes, batches, cartons & full traceability", tags: ["Production", "QC", "Purchasing"], accent: "#B8FF3D" },

@@ -3,15 +3,36 @@ import w_bizzops_01 from "@/assets/work/bizzops/01.webp";
 import w_bizzops_02 from "@/assets/work/bizzops/02.webp";
 import w_bizzops_03 from "@/assets/work/bizzops/03.webp";
 import w_bizzops_04 from "@/assets/work/bizzops/04.webp";
+import w_bricksand_01 from "@/assets/work/bricksand/01.webp";
+import w_bricksand_02 from "@/assets/work/bricksand/02.webp";
+import w_bricksand_03 from "@/assets/work/bricksand/03.webp";
+import w_bricksand_04 from "@/assets/work/bricksand/04.webp";
+import w_bricksand_05 from "@/assets/work/bricksand/05.webp";
+import w_bricksand_06 from "@/assets/work/bricksand/06.webp";
+import w_bricksand_07 from "@/assets/work/bricksand/07.webp";
+import w_bricksand_08 from "@/assets/work/bricksand/08.webp";
 import w_clinic_01 from "@/assets/work/clinic/01.webp";
 import w_clinic_02 from "@/assets/work/clinic/02.webp";
 import w_clinic_03 from "@/assets/work/clinic/03.webp";
 import w_clinic_04 from "@/assets/work/clinic/04.webp";
 import w_clinic_05 from "@/assets/work/clinic/05.webp";
 import w_clinic_06 from "@/assets/work/clinic/06.webp";
-import w_fernhill_01 from "@/assets/work/fernhill/01.webp";
-import w_fernhill_02 from "@/assets/work/fernhill/02.webp";
-import w_fernhill_03 from "@/assets/work/fernhill/03.webp";
+import w_cubeone_01 from "@/assets/work/cubeone/01.webp";
+import w_cubeone_02 from "@/assets/work/cubeone/02.webp";
+import w_cubeone_03 from "@/assets/work/cubeone/03.webp";
+import w_cubeone_04 from "@/assets/work/cubeone/04.webp";
+import w_cubeone_05 from "@/assets/work/cubeone/05.webp";
+import w_cubeone_06 from "@/assets/work/cubeone/06.webp";
+import w_cubeone_07 from "@/assets/work/cubeone/07.webp";
+import w_cubeone_08 from "@/assets/work/cubeone/08.webp";
+import w_digitaldigitz_01 from "@/assets/work/digitaldigitz/01.webp";
+import w_digitaldigitz_02 from "@/assets/work/digitaldigitz/02.webp";
+import w_digitaldigitz_03 from "@/assets/work/digitaldigitz/03.webp";
+import w_digitaldigitz_04 from "@/assets/work/digitaldigitz/04.webp";
+import w_digitaldigitz_05 from "@/assets/work/digitaldigitz/05.webp";
+import w_digitaldigitz_06 from "@/assets/work/digitaldigitz/06.webp";
+import w_digitaldigitz_07 from "@/assets/work/digitaldigitz/07.webp";
+import w_digitaldigitz_08 from "@/assets/work/digitaldigitz/08.webp";
 import w_fms_01 from "@/assets/work/fms/01.webp";
 import w_fms_02 from "@/assets/work/fms/02.webp";
 import w_fms_03 from "@/assets/work/fms/03.webp";
@@ -83,6 +104,17 @@ import w_worqwize_05 from "@/assets/work/worqwize/05.webp";
 import w_worqwize_06 from "@/assets/work/worqwize/06.webp";
 import w_worqwize_07 from "@/assets/work/worqwize/07.webp";
 import w_worqwize_08 from "@/assets/work/worqwize/08.webp";
+import w_worqwize_2_01 from "@/assets/work/worqwize-2/01.webp";
+import w_worqwize_2_02 from "@/assets/work/worqwize-2/02.webp";
+import w_worqwize_2_03 from "@/assets/work/worqwize-2/03.webp";
+import w_worqwize_2_04 from "@/assets/work/worqwize-2/04.webp";
+import w_worqwize_2_05 from "@/assets/work/worqwize-2/05.webp";
+import w_worqwize_2_06 from "@/assets/work/worqwize-2/06.webp";
+import w_worqwize_2_07 from "@/assets/work/worqwize-2/07.webp";
+import w_worqwize_2_08 from "@/assets/work/worqwize-2/08.webp";
+import w_worqwize_2_09 from "@/assets/work/worqwize-2/09.webp";
+import w_worqwize_2_10 from "@/assets/work/worqwize-2/10.webp";
+import w_worqwize_2_11 from "@/assets/work/worqwize-2/11.webp";
 import npSite from "@/assets/home/work/site-nexpos-site.webp";
 import npModules from "@/assets/np/dash-modules.webp";
 import npClean from "@/assets/np/dash-clean.webp";
@@ -91,8 +123,10 @@ import npFloor from "@/assets/home/work/sw-nexpos-floor.webp";
 
 export const GALLERY: Record<string, string[]> = {
   "bizzops": [w_bizzops_01, w_bizzops_02, w_bizzops_03, w_bizzops_04],
+  "bricksand": [w_bricksand_01, w_bricksand_02, w_bricksand_03, w_bricksand_04, w_bricksand_05, w_bricksand_06, w_bricksand_07, w_bricksand_08],
   "clinic": [w_clinic_01, w_clinic_02, w_clinic_03, w_clinic_04, w_clinic_05, w_clinic_06],
-  "fernhill": [w_fernhill_01, w_fernhill_02, w_fernhill_03],
+  "cubeone": [w_cubeone_01, w_cubeone_02, w_cubeone_03, w_cubeone_04, w_cubeone_05, w_cubeone_06, w_cubeone_07, w_cubeone_08],
+  "digitaldigitz": [w_digitaldigitz_01, w_digitaldigitz_02, w_digitaldigitz_03, w_digitaldigitz_04, w_digitaldigitz_05, w_digitaldigitz_06, w_digitaldigitz_07, w_digitaldigitz_08],
   "fms": [w_fms_01, w_fms_02, w_fms_03, w_fms_04],
   "halden": [w_halden_01, w_halden_02, w_halden_03],
   "iris": [w_iris_01, w_iris_02, w_iris_03],
@@ -108,5 +142,6 @@ export const GALLERY: Record<string, string[]> = {
   "smash": [w_smash_01, w_smash_02, w_smash_03],
   "sultan": [w_sultan_01, w_sultan_02, w_sultan_03, w_sultan_04, w_sultan_05, w_sultan_06, w_sultan_07, w_sultan_08, w_sultan_09],
   "worqwize": [w_worqwize_01, w_worqwize_02, w_worqwize_03, w_worqwize_04, w_worqwize_05, w_worqwize_06, w_worqwize_07, w_worqwize_08],
+  "worqwize-2": [w_worqwize_2_01, w_worqwize_2_02, w_worqwize_2_03, w_worqwize_2_04, w_worqwize_2_05, w_worqwize_2_06, w_worqwize_2_07, w_worqwize_2_08, w_worqwize_2_09, w_worqwize_2_10, w_worqwize_2_11],
   "nexpos": [npSite, npModules, npDash, npClean, npFloor],
 };
