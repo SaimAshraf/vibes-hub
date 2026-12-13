@@ -11,6 +11,38 @@ export type WorkCase = {
 };
 
 export const CASES: Record<string, WorkCase> = {
+  "worqwize-2": {
+    year: "2026", where: "Field-service SaaS", accent: "#7C3AED",
+    summary: "WorqWize 2.0: the full website rebuild. A light, product-led site of 14 pages that takes a field-service team from first call to paid invoice, built in Next.js.",
+    built: ["Homepage that walks the job from first call to final invoice", "Platform tour with live dispatch, mobile app and invoicing", "Pages by trade and by role: HVAC, electrical, plumbing, construction", "Pricing by team size, About, FAQ, Resources and a demo booking flow"],
+    pages: ["Home", "From first call to invoice", "The platform", "Built for the trades", "Customers", "Platform", "Solutions by industry", "Pricing", "Roles", "About", "Book a demo"],
+    stack: ["Next.js", "React", "14 pages", "Motion"],
+    stats: [["14", "pages"], ["2.0", "after the v1 concept"], ["8", "steps from call to invoice"]],
+  },
+  cubeone: {
+    year: "2026", where: "Custom software company", accent: "#2563EB",
+    summary: "A homepage redesign for Cube One, a custom software and AI company, so buyers see real product work, a clear process and proof before they book a call.",
+    built: ["Hero with live product screens and a release card", "Services explorer from custom software to AI and cloud", "Featured work, client logos and company numbers", "Four-step process, industries, guides and a contact close"],
+    pages: ["Hero", "Services", "Clients & featured work", "Numbers", "How we work", "Industries", "Guides", "Contact"],
+    stack: ["Website", "Motion", "Product UI", "Vercel"],
+    stats: [["21+", "years shown"], ["41+", "projects shown"], ["10", "sections"]],
+  },
+  digitaldigitz: {
+    year: "2026", where: "Rawalpindi", accent: "#17C4C4",
+    summary: "One homepage for a group of four businesses: electric bikes and charging, POS and biometric devices, a software house and a marketing agency.",
+    built: ["Isometric hero that maps all four businesses", "A tour of each business with its own products", "Work showcase: Jazz Mosafir and an enterprise ERP", "Who we serve, guides and a WhatsApp-first contact form"],
+    pages: ["Hero", "Four businesses", "The group so far", "Our work", "How a project runs", "Who we serve", "Guides", "Contact"],
+    stack: ["Website", "3D illustration", "WhatsApp"],
+    stats: [["4", "businesses on one site"], ["8", "sections"], ["1", "contact flow for all"]],
+  },
+  bricksand: {
+    year: "2026", where: "Land development, Islamabad", accent: "#B5452B",
+    summary: "A site register for a land development and road construction company. Site engineers log the work and materials from their phone; admins see the cost of every task, site and project as it happens.",
+    built: ["Projects split into sites (roads, drains, sewerage)", "Site tasks with stretch, stage, materials, rates and photos", "Live cost per task, material, site and project", "PDF and Excel reports, two roles, light and dark mode"],
+    pages: ["On the phone", "Projects", "Sites in a project", "Site tasks", "One site task", "Adding work on the phone", "Materials and stock", "Reports"],
+    stack: ["Web app", "Mobile-first", "Supabase", "PDF reports"],
+    stats: [["2", "roles: admin & engineer"], ["Live", "cost per project"], ["99%", "used on the phone"]],
+  },
   "ms-property": {
     year: "2026", where: "DHA & Clifton, Karachi", accent: "#C9A14A",
     summary: "A premium real-estate website for buyers, tenants and overseas Pakistanis, plus a private agent portal that runs listings, clients and commissions.",
@@ -37,7 +69,7 @@ export const CASES: Record<string, WorkCase> = {
   },
   worqwize: {
     year: "2026", where: "Field-service SaaS", accent: "#8F6BFF",
-    summary: "A redesign concept for a field-service platform: one command centre for jobs, technicians, quotes and invoices.",
+    summary: "WorqWize 1.0, the first homepage concept for a field-service platform: one command centre for jobs, technicians, quotes and invoices.",
     built: ["Story-led homepage with product walkthrough", "Feature sections for each team", "Live product UI in the page", "Pricing and demo call to action"],
     pages: ["Hero", "Operations", "Features", "Product UI", "Request to revenue", "Who it's for", "Numbers", "Call to action"],
     stack: ["Marketing site", "Product UI", "Motion"],
@@ -96,12 +128,6 @@ export const CASES: Record<string, WorkCase> = {
     summary: "A quiet-luxury hotel site with room booking, dining and spa, made to feel like the stay itself.",
     built: ["Availability search", "Room pages with rates", "Dining and spa", "Offers"],
     pages: ["Home", "Rooms", "Amenities"], stack: ["Website", "Booking engine"], stats: [["48", "rooms"], ["3", "room types"], ["4", "amenities"]],
-  },
-  fernhill: {
-    year: "2026", where: "Advisory", accent: "#E7B75F",
-    summary: "Site for a fractional CFO: clear services, proof in numbers and an easy first call.",
-    built: ["Service cards with pricing", "Client results", "Testimonial", "Booking a call"],
-    pages: ["Home", "Services", "Results"], stack: ["Website", "Calendar booking"], stats: [["3.2×", "faster close"], ["$4M", "round supported"], ["18 mo", "runway visible"]],
   },
   bizzops: {
     year: "2026", where: "E-commerce ERP", accent: "#17DECA",

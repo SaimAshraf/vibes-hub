@@ -701,3 +701,12 @@ button.nxh-sw-card .nxh-sw-tags { justify-content: flex-start; }
   button.nxh-sw-card .nxh-sw-win, button.nxh-sw-card:hover .nxh-sw-win { transform: none; right: -30px; }
   button.nxh-sw-card .nxh-sc-open { opacity: 1; transform: none; }
 }
+
+/* phone fix (14 Dec): show the whole software screen on each card, not a cropped corner */
+@media (max-width: 760px) {
+  button.nxh-sw-card .nxh-sw-art { height: auto; padding: 16px 14px 18px; }
+  button.nxh-sw-card .nxh-sw-win, button.nxh-sw-card:hover .nxh-sw-win { position: relative; left: auto; right: auto; top: auto; transform: none; }
+  .nxh-sw-win img { object-fit: contain; object-position: center; background: #0b0d12; }
+  button.nxh-sw-card .nxh-sw-phone { right: 10px; bottom: -34px; width: 22%; }
+  button.nxh-sw-card .nxh-sc-open { right: 22px; bottom: 26px; }
+}
